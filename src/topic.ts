@@ -13,6 +13,10 @@ export const topic = {
   closeLabel: 'Close',
   foundLabel: 'found',
   retryLabel: 'Retry',
+  doNowLabel: 'Do this now',
+  callLabel: 'Call',
+  likelyCovered: 'Likely covered. Call to confirm.',
+  coverageUnknown: 'Coverage unknown',
   thinking: 'Thinking it through',
   errorMessage: 'Something went wrong on our side. Your question is still here.',
   /** Who the agent is and what it helps with; worker/prompt.ts builds on this. */

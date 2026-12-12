@@ -1,0 +1,31 @@
+import { z } from 'zod'
+import { common, source } from '../common'
+
+export const schema = z.object({
+  title: z.string().describe('Short name of the situation'),
+  do_now: z.string().describe('One sentence: the thing to do right now'),
+  steps: z.array(z.object({ label: z.string(), detail: z.string().optional() })).min(2).max(5),
+  places: z
+    .array(
+      z.object({
+        name: z.string(),
+        phone: z.string().optional(),
+        hours: z.string().optional(),
+        note: z.string().optional().describe('For example an insurance-list excerpt'),
+        coverage: z.enum(['likely_covered', 'unknown']).optional(),
+        url: z.string().optional(),
+      }),
+    )
+    .max(3)
+    .optional()
+    .describe('Clinics, charging spots and similar. Only places a source supports.'),
+  confidence_note: z.string().describe('What is verified and what to confirm by phone'),
+  draft_message: z
+    .object({ label: z.string(), text: z.string() })
+    .optional()
+    .describe('A letter or call script'),
+  ...common,
+  sources: z.array(source).min(2),
+})
+
+export type Payload = z.infer<typeof schema>

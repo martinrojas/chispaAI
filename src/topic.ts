@@ -1,10 +1,11 @@
-// The one topic config file. Placeholder values: swap them for the real topic.
+// The one topic config file.
 // The field names are a seam (voice and the prompt read them); change values only.
 export const topic = {
-  name: 'ChispaAI',
-  promise: 'One clear next step, when you need it.',
-  disclaimer: 'Demo only. Not professional advice. In an emergency, call 911.',
-  chips: ['I locked myself out', 'My sink is leaking', 'I lost my wallet'],
+  name: 'Triage Copilot',
+  promise: "Tell me what happened. I'll give you the next step.",
+  disclaimer: 'Not medical or legal advice. Call 911 for life-threatening emergencies.',
+  neighbourhood: 'Decatur',
+  chips: ['Power is out after the storm', 'Someone got hurt', 'A medical bill arrived'],
   inputPlaceholder: 'Type your question',
   sendLabel: 'Send',
   micLabel: 'voice coming',
@@ -26,5 +27,5 @@ export const topic = {
   errorMessage: 'Something went wrong on our side. Your question is still here.',
   /** Who the agent is and what it helps with; worker/prompt.ts builds on this. */
   agentRole:
-    'a calm helper for someone who is stressed, on their phone, and wants the next step for an everyday problem',
+    'a calm triage helper for someone whose day just went wrong (a storm outage, an injury, a medical bill) and who is stressed, on their phone, and wants the next step',
 }

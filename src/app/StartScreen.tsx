@@ -10,7 +10,7 @@ export function StartScreen({ sendText }: { sendText: (text: string) => void }) 
         <p className="text-xl italic">{topic.promise}</p>
       </div>
       <VoiceDock large sendText={sendText} />
-      <Chips sendText={sendText} />
+      <Chips tiles sendText={sendText} />
       <Composer sendText={sendText} />
     </main>
   )

@@ -3,6 +3,7 @@ export const pages = {
   nav: { app: 'Open the app', about: 'About', video: 'Demo video' },
   videoId: 'SyIT6Rxf-oA',
   video: {
+    eyebrow: 'Claude Community x Tavily Build Day · Atlanta',
     title: 'Our submission',
     lead: 'oh-shit.fyi was built in one afternoon at the Claude Community x Tavily Build Day in Atlanta, on Saturday, December 12, 2026.',
     videoTitle: 'oh-shit.fyi demo video',
@@ -53,6 +54,7 @@ export const pages = {
     ],
   },
   about: {
+    eyebrow: 'Atlanta · Outages · Injuries · Surprise bills',
     title: 'About oh-shit.fyi',
     lead: 'Your next step when things go wrong.',
     sections: [
@@ -91,6 +93,12 @@ export const pages = {
           'Power is out after the storm: who to report it to, how to stay safe, and the official outage number.',
           'Someone got hurt: urgent care or ER, nearby options, and the copay from the sample plan.',
           'A medical bill arrived: what to check and what to say.',
+        ],
+      },
+      {
+        heading: 'The peach',
+        body: [
+          'Our mark is a Georgia peach shaped like a speech bubble. The dot is the moment something goes wrong. The arrow is the next step. You say what happened, and it points you somewhere.',
         ],
       },
       {

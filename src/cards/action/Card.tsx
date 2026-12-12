@@ -1,4 +1,5 @@
 import { Phone } from 'lucide-react'
+import { CopyButton } from '@/app/CopyButton'
 import { Button } from '@/components/ui/button'
 import { safeUrl, telUrl } from '@/lib/links'
 import { topic } from '@/topic'
@@ -71,6 +72,7 @@ export default function ActionCard({ payload, onAction }: CardProps<Payload>) {
             {payload.draft_message.label}
           </summary>
           <p className="py-2 text-base whitespace-pre-wrap">{payload.draft_message.text}</p>
+          <CopyButton label={topic.copyLabel} value={payload.draft_message.text} />
         </details>
       )}
     </CardShell>

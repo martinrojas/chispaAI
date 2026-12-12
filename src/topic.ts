@@ -13,6 +13,8 @@ export const topic = {
   closeLabel: 'Close',
   foundLabel: 'found',
   retryLabel: 'Retry',
+  copyLabel: 'Copy',
+  copiedLabel: 'Copied',
   doNowLabel: 'Do this now',
   callLabel: 'Call',
   likelyCovered: 'Likely covered. Call to confirm.',

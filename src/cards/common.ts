@@ -10,9 +10,9 @@ export const action = z.object({
   id: z.string().describe('Short unique id within this card, e.g. "done"'),
   label: z.string().describe('Button text, a few words'),
   kind: z
-    .enum(['reply', 'call', 'directions', 'link'])
-    .describe('reply sends the choice back to you; call, directions and link open on the phone'),
-  value: z.string().optional().describe('Phone number, address or URL for call, directions or link'),
+    .enum(['reply', 'call', 'directions', 'link', 'copy'])
+    .describe('reply sends the choice back to you; call, directions, link and copy happen on the phone'),
+  value: z.string().optional().describe('Phone number, address, URL or text to copy'),
 })
 
 export const sources = z.array(source).optional().describe('Pages this card relies on')

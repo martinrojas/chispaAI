@@ -1,11 +1,12 @@
 import { MapPin, Phone, ExternalLink } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { CopyButton } from '@/app/CopyButton'
 import { Sources } from '@/app/Sources'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Action, Source } from './common'
 
-const icons = { reply: null, call: Phone, directions: MapPin, link: ExternalLink }
+const icons = { reply: null, call: Phone, directions: MapPin, link: ExternalLink, copy: null }
 
 export function CardShell({
   children,
@@ -27,9 +28,13 @@ export function CardShell({
       {actions && actions.length > 0 && (
         <div className={cn('flex gap-2', stacked ? 'flex-col' : 'flex-wrap')}>
           {actions.map((action, i) => {
+            const variant = i === 0 ? 'default' : 'secondary'
+            if (action.kind === 'copy') {
+              return <CopyButton key={action.id} variant={variant} label={action.label} value={action.value ?? ''} />
+            }
             const Icon = icons[action.kind]
             return (
-              <Button key={action.id} variant={i === 0 ? 'default' : 'secondary'} onClick={() => onAction?.(action)}>
+              <Button key={action.id} variant={variant} onClick={() => onAction?.(action)}>
                 {Icon && <Icon />}
                 {action.label}
               </Button>

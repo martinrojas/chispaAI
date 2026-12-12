@@ -30,7 +30,7 @@ action card: what to do now, where to go, and what to say if a bill shows up.
 | ID | Goal | Signal |
 |----|------|--------|
 | G1 | A plain-language description becomes one action card | A card arrives, with a do-this-now line and steps |
-| G2 | Every claim links to a source and shows when it was found | Not met: search is not built |
+| G2 | Every claim links to a source and shows when it was found | Partly met: Tavily search feeds the sources; nothing checks that each claim is in them |
 | G3 | The three scenarios run as one story in the demo | Outage, injury, bill in under 3 minutes (inferred, not verified) |
 
 ## 4. Non-goals

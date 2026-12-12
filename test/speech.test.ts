@@ -49,3 +49,47 @@ describe('POST /api/speak', () => {
     expect((await say('hi')).status).toBe(502)
   })
 })
+
+const hear = (body: BodyInit, type = 'audio/webm;codecs=opus', bindings: object = env) =>
+  app.request('/api/transcribe', { method: 'POST', headers: { 'content-type': type }, body }, bindings)
+
+describe('POST /api/transcribe', () => {
+  const ok = () => Response.json({ text: 'the power is out' })
+
+  it('posts the recording as a form and returns the text', async () => {
+    const fetch = stub(ok)
+    expect(await (await hear('sound')).json()).toEqual({ text: 'the power is out' })
+
+    const [url, init] = fetch.mock.calls[0]
+    expect(url).toContain('/speech-to-text')
+    expect(init.headers).toEqual({ 'xi-api-key': 'test-key' })
+    const form = init.body as FormData
+    expect(form.get('model_id')).toBe('scribe_v3')
+    expect(form.get('language_code')).toBe('en')
+    expect(form.get('tag_audio_events')).toBe('false')
+    expect((form.get('file') as File).name).toBe('speech.webm')
+  })
+
+  it('falls back to scribe_v2 when v3 is refused', async () => {
+    let calls = 0
+    const fetch = stub(() => (++calls === 1 ? new Response('no', { status: 400 }) : ok()))
+    expect((await hear('sound', 'audio/mp4')).status).toBe(200)
+    expect((fetch.mock.calls[1][1].body as FormData).get('model_id')).toBe('scribe_v2')
+  })
+
+  it('takes audio up to 2 MB', async () => {
+    const fetch = stub(ok)
+    expect((await hear('sound', 'text/plain')).status).toBe(400)
+    expect((await hear('')).status).toBe(400)
+    expect((await hear(new Uint8Array(2 * 1024 * 1024))).status).toBe(200)
+    expect((await hear(new Uint8Array(2 * 1024 * 1024 + 1))).status).toBe(413)
+    expect(fetch).toHaveBeenCalledOnce()
+  })
+
+  it('is 503 without a key and 502 when ElevenLabs fails', async () => {
+    const fetch = stub(() => new Response('down', { status: 500 }))
+    expect((await hear('sound', 'audio/webm', {})).status).toBe(503)
+    expect(fetch).not.toHaveBeenCalled()
+    expect((await hear('sound')).status).toBe(502)
+  })
+})

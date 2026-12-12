@@ -19,6 +19,9 @@ export const topic = {
   callLabel: 'Call',
   likelyCovered: 'Likely covered. Call to confirm.',
   coverageUnknown: 'Coverage unknown',
+  emergencyTitle: 'Call 911 now',
+  emergencyMessage: 'Stay on the line and do what the dispatcher tells you.',
+  emergencyCall: 'Call 911',
   thinking: 'Thinking it through',
   errorMessage: 'Something went wrong on our side. Your question is still here.',
   /** Who the agent is and what it helps with; worker/prompt.ts builds on this. */

@@ -1,8 +1,10 @@
 import { Hono } from 'hono'
 import { streamSSE } from 'hono/streaming'
 import { chatRequest, type Emit, type HistoryItem } from '../src/lib/protocol'
+import { topic } from '../src/topic'
 import { runAgent } from './agent'
 import type { Env } from './env'
+import { isRedFlag } from './safety'
 
 const app = new Hono<{ Bindings: Env }>()
 
@@ -15,6 +17,13 @@ app.post('/api/chat', async (c) => {
 
   return streamSSE(c, async (stream) => {
     const emit: Emit = (event, data) => stream.writeSSE({ event, data: JSON.stringify(data) })
+    const newest = history.findLast((item) => item.role === 'user')
+    const text = !newest ? '' : 'text' in newest ? newest.text : newest.action.label
+    if (isRedFlag(text)) {
+      const payload = { message: topic.emergencyMessage }
+      await emit('card', { id: crypto.randomUUID(), type: 'emergency', payload })
+      return await emit('done', {})
+    }
     await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal })
   })
 })

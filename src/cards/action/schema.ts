@@ -3,7 +3,9 @@ import { action, common, source } from '../common'
 
 export const schema = z.object({
   title: z.string().describe('Short name of the situation'),
-  do_now: z.string().describe('One sentence: the thing to do right now'),
+  do_now: z.string().describe(
+      'The one thing to do right now, in at most 12 words. It is shown very large. Lists, examples and warnings go in steps.',
+    ),
   steps: z.array(z.object({ label: z.string(), detail: z.string().optional() })).min(2).max(5),
   places: z
     .array(

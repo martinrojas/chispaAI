@@ -1,5 +1,5 @@
 ---
-name: Triage Copilot
+name: oh-shit.fyi (Triage Copilot)
 version: 0.1.0
 status: draft
 last_reviewed: 2026-12-12
@@ -7,7 +7,7 @@ owner: Martin
 type: web app
 ---
 
-# Triage Copilot — Product Grounding
+# oh-shit.fyi (Triage Copilot) — Product Grounding
 
 > **For agents:** This page grounds you in why the product exists and tells you
 > where its rules live. It is a map, not the rulebook: rules for a domain live

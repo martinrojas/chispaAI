@@ -1,4 +1,4 @@
-# Triage Copilot (repo: ChispaAI)
+# oh-shit.fyi (Triage Copilot; repo: ChispaAI)
 
 Tell it what happened; it gives you the next step as one action card. Built at the
 Claude Community x Tavily Build Day, Atlanta, 2026-12-12.

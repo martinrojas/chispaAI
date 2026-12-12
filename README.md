@@ -39,10 +39,15 @@ npm run dev
 
 ## Documentation
 
+Coding agents start at [AGENTS.md](AGENTS.md).
+
 **In this repo**
 
 | Doc | Read it for |
 | --- | --- |
+| [Product](PRODUCT.md) | Goals, non-goals, terms, constraints, open questions |
+| [Architecture](ARCHITECTURE.md) | Boundaries, gotchas, risks |
+| [Design](DESIGN.md) | Colours, type, components |
 | [Technical design](docs/plans/2026-12-12-chispa-ui/prd.md) | Stack, card system, chat API, speech, risks |
 | [Shell goal](docs/plans/2026-12-12-chispa-ui/goal-shell.md) | What the first slice had to do, and the Latte theme |
 | [Addendum](docs/plans/2026-12-12-chispa-ui/goal-shell-addendum.md) | The Triage Copilot changes and **where teammates plug in** |

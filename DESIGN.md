@@ -132,6 +132,10 @@ next-step arrow. Source: `public/favicon.svg`; `favicon.ico` (16/32) and
 `#d48d68` and crease `#c4805d` are mark-only colours, never text or UI; leaf and dot use
 `primary`. Same shape in every theme.
 
+Share image: `public/og-image.png`, 1200x630 on `neutral`: the mark, then a clay mono line,
+the name in Playfair Display and the tagline in Lora italic, with the 911 line in the footer.
+`node scripts/render-brand-assets.mjs` regenerates it and the icon files (needs Playwright).
+
 ## Components
 
 `src/components/ui` (stamp button, input), `src/cards/CardShell.tsx` (card surface and action

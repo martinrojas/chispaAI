@@ -19,7 +19,8 @@ owner: Martin
 A React single-page app and one Cloudflare Worker (Hono) on the same origin. The browser posts
 the conversation to `POST /api/chat`; the Worker streams card events back and calls the Claude
 Messages API. Voice adds `POST /api/transcribe` (audio in, text out) and `POST /api/speak` (text
-in, audio out), both calling ElevenLabs. It runs locally.
+in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin's go-ahead
+(`docs/guides/deploy.md`).
 
 ## 2. Boundaries and responsibilities
 
@@ -70,7 +71,7 @@ in, audio out), both calling ElevenLabs. It runs locally.
 
 | ID | Risk | Evidence | Mitigation | Basis |
 |----|------|----------|------------|-------|
-| R1 | A public URL lets anyone spend the Claude, Tavily and ElevenLabs credits | `worker/index.ts` has no auth; passcode guard not built | Do not share a deployed link | DOCUMENTED |
+| R1 | A public URL lets anyone spend the Claude, Tavily and ElevenLabs credits | `worker/index.ts` has no auth; passcode guard not built | Share the deployed link with the team only | DOCUMENTED |
 | R2 | Claude states facts no source supports | Two live runs gave 30 and 35 feet for a downed line | Tavily search (`worker/search.ts`) and a prompt rule to cite only returned pages; not enforced in code | DOCUMENTED |
 | R3 | An emergency phrased another way ("choking") passes the gate | `worker/safety.ts#isRedFlag` | Prompt says to send them to 911 | INFERRED |
 | R4 | A very long chat is refused until Start over | `src/lib/protocol.ts#chatRequest` caps history at 80 items | None | INFERRED |

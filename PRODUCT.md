@@ -37,7 +37,8 @@ action card: what to do now, where to go, and what to say if a bill shows up.
 Deliberately **not** done. Agents must not add these, even if helpful.
 - NG1: medical diagnosis or legal advice — the product points to people who can.
 - NG2: replacing 911 — red-flag input stops the flow.
-- NG3: accounts or a database — nothing is kept between visits.
+- NG3: accounts or a database — nothing is kept between visits. That includes location: it is
+  asked only on a tap, held in memory, and gone on Start over or reload.
 - NG4: scenarios beyond outage, injury and bill — roadmap only.
 - NG5: hands-free voice — no always-listening or two-way conversation; tap to talk, typing
   always works, and typed turns stay silent until the mic has been used.
@@ -48,6 +49,8 @@ Deliberately **not** done. Agents must not add these, even if helpful.
 |------|------------|-------------------------|
 | Action card | The main answer: do-now line, steps, confidence note, dated sources | The `step` card, which Claude is not offered |
 | Red flag | A phrase that means someone's life may be in danger | An ordinary injury |
+| Location | Where the person says they are: the phone's address or a typed ZIP, set on a tap | The area |
+| Area | The only part of the location that leaves the phone: ZIP, neighbourhood, street name | The house number or coordinates |
 | Source | A link with `date_found`, the day the page was read | A recommendation |
 | Confidence note | What is verified and what to confirm by phone | The page disclaimer |
 | Cached mode | `?cached=1`, fixed cards with no Claude call | Live mode |
@@ -80,6 +83,14 @@ validate them and generate tests from their examples.
 - Q5: which hackathon track? — owner: team, needed by: submission
 - Q6: confirm this draft of §1–7, including G3, K4, and the S1–S3 owners in §7 (read from the idea tags in Notion, not an assignment). — owner: Martin, needed by: before the doc is `active`
 - Q7: does one disclaimer bar above the card stack satisfy K1, or must each card carry the line? — owner: Martin, needed by: submission
+- Q8: which geocoding provider for launch, and who pays? The public Nominatim server is for the
+  prototype only (ADR-0003). — owner: Natalia, needed by: launch
+- Q9: which official sites are on the Happening now allowlist, and who keeps it current? —
+  owner: team, needed by: launch
+- Q10: should Happening now ever show two items during a big storm? — owner: Natalia, needed by: launch
+- Q11: Spanish versions of every string, and who reviews them? This build is English only. —
+  owner: Natalia, needed by: a Spanish release
+- Q12: who owns the emergency flow: Martin, Jose or Natalia? — owner: team, needed by: launch
 
 ## 9. Maintaining this file
 - Write only what code cannot tell you; mark sections that do not apply

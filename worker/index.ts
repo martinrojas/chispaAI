@@ -16,7 +16,7 @@ app.post('/api/chat', async (c) => {
   const body = chatRequest.safeParse(await c.req.json().catch(() => null))
   if (!body.success) return c.json({ error: 'Bad request' }, 400)
 
-  const { messages, action, cached } = body.data
+  const { messages, action, cached, area } = body.data
   const history: HistoryItem[] = action ? [...messages, { role: 'user', action }] : messages
 
   return streamSSE(c, async (stream) => {
@@ -31,7 +31,7 @@ app.post('/api/chat', async (c) => {
     }
     if (asksForPlan(text) && !action) return await planTurn(emit)
     if (cached) return await cachedTurn(history, emit)
-    await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal })
+    await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal, area })
   })
 })
 

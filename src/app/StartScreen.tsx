@@ -1,5 +1,6 @@
 import { topic } from '@/topic'
 import { Chips, Composer } from './Composer'
+import { LocationChip } from './LocationChip'
 import { ThemeSwitcher } from './ThemeSwitcher'
 import type { Voice } from '@/lib/useVoice'
 import { VoiceDock, VoiceStatus } from './VoiceDock'
@@ -20,6 +21,7 @@ export function StartScreen({ sendText, voice }: { sendText: (text: string) => v
       </div>
       <Chips tiles sendText={sendText} />
       <Composer sendText={sendText} />
+      <LocationChip />
     </main>
   )
 }

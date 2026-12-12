@@ -13,4 +13,12 @@ describe('buildSystemPrompt', () => {
   it('asks for placeholder sources when search is off', () => {
     expect(buildSystemPrompt('2026-12-12', false)).toContain('You have no search yet')
   })
+
+  it('names the sent area, and the pilot neighbourhood without one', () => {
+    const prompt = buildSystemPrompt('2026-12-12', true, { zip: '30307', neighbourhood: 'Candler Park' })
+    expect(prompt).toContain('They are in Candler Park, ZIP 30307.')
+    expect(prompt).toContain('Name Candler Park, ZIP 30307 in the query')
+    expect(prompt).not.toContain('Decatur, Georgia')
+    expect(buildSystemPrompt('2026-12-12', true)).toContain('They are in Decatur, Georgia.')
+  })
 })

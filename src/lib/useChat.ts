@@ -2,14 +2,17 @@ import { useRef, useState } from 'react'
 import type { Action } from '@/cards/common'
 import { topic } from '@/topic'
 import { openAction } from './links'
-import type { ChatEvents, ChatRequest, HistoryItem, ShownCard } from './protocol'
+import type { Area, ChatEvents, ChatRequest, HistoryItem, ShownCard } from './protocol'
 import { readEvents } from './sse'
 
 // ?cached=1 is the demo fallback: the Worker answers from fixtures and skips Claude.
 const cached = new URLSearchParams(window.location.search).get('cached') === '1' || undefined
 
 /** The browser keeps the conversation; the Worker is stateless. */
-export function useChat() {
+export function useChat(area?: Area) {
+  // A ref, so a send that was bound before the location arrived still carries the current area.
+  const currentArea = useRef(area)
+  currentArea.current = area
   const [cards, setCards] = useState<ShownCard[]>([])
   const [busy, setBusy] = useState(false)
   const [speak, setSpeak] = useState<{ id: string; text: string }>()
@@ -44,7 +47,7 @@ export function useChat() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...request, cached }),
+        body: JSON.stringify({ ...request, area: currentArea.current, cached }),
         signal: controller.signal,
       })
       if (!response.ok || !response.body) throw new Error(`Chat failed: ${response.status}`)

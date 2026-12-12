@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
 import { catalog } from '../src/cards/catalog'
-import type { Emit, HistoryItem } from '../src/lib/protocol'
+import type { Area, Emit, HistoryItem } from '../src/lib/protocol'
 import { topic } from '../src/topic'
 import type { Env } from './env'
 import { buildSystemPrompt } from './prompt'
@@ -45,11 +45,13 @@ export async function runAgent({
   history,
   emit,
   signal,
+  area,
 }: {
   env: Env
   history: HistoryItem[]
   emit: Emit
   signal: AbortSignal
+  area?: Area
 }) {
   const id = crypto.randomUUID()
   await emit('card', { id, type: 'status', payload: { text: topic.thinking } })
@@ -64,7 +66,7 @@ export async function runAgent({
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 })
     // Without the key the tool is not offered and the prompt asks for labelled placeholder sources.
     const extraTools = env.TAVILY_API_KEY ? [searchTool] : []
-    const system = buildSystemPrompt(new Date().toISOString().slice(0, 10), extraTools.length > 0)
+    const system = buildSystemPrompt(new Date().toISOString().slice(0, 10), extraTools.length > 0, area)
     const tools = [...cardTools, ...extraTools.map((tool) => tool.definition)]
     const deadline = AbortSignal.any([signal, AbortSignal.timeout(TURN_TIMEOUT_MS)])
     let failures = 0

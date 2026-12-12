@@ -19,7 +19,8 @@ owner: Martin
 A React single-page app and one Cloudflare Worker (Hono) on the same origin. The browser posts
 the conversation to `POST /api/chat`; the Worker streams card events back and calls the Claude
 Messages API. Voice adds `POST /api/transcribe` (audio in, text out) and `POST /api/speak` (text
-in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin's go-ahead
+in, audio out), both calling ElevenLabs. Location is found in the browser, which calls the
+public OpenStreetMap Nominatim server directly; only the area goes to the Worker. It is deployed with Wrangler, on Martin's go-ahead
 (`docs/guides/deploy.md`).
 
 ## 2. Boundaries and responsibilities
@@ -31,6 +32,7 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 | BD3 | `worker/safety.ts` | Red-flag matching | Run after, or depend on, a model call | Called first in `worker/index.ts`; serves K2 |
 | BD4 | Claude | Card payloads | Write UI code or raw layout | Payloads are validated with zod |
 | BD5 | Browser actions | `call`, `directions`, `link`, `copy` | Call the agent | Only `reply` starts a turn |
+| BD6 | Location | Coordinates and house number stay in the browser; the Worker gets `area` (ZIP, neighbourhood, street name) | Store location anywhere, or send `area` unvalidated | `src/lib/location.ts#toArea`, `src/lib/protocol.ts#area`; ADR-0003 |
 
 ## 3. Technical constraints and invariants
 - TC1: keys live in `.dev.vars` or Wrangler secrets, never in the repo.
@@ -55,6 +57,7 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
 | Tavily | Search and extract | Not built | Tools go in `worker/tools.ts#extraTools` |
+| Nominatim (public OSM server) | Address from coordinates, place name from a ZIP; called from the browser | The ZIP field; a ZIP is kept without its name | Receives the exact coordinates and the person's IP. No periodic or bulk use, about 1 request per second for the whole app: prototype only (ADR-0003) |
 | ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Live on 2026-12-12: `scribe_v3` accepted, WebM and MP4 transcribe |
 
 ## 6. Deliberate oddities and gotchas

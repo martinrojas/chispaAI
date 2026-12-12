@@ -13,12 +13,24 @@ export const historyItem = z.union([
   z.object({ role: z.literal('assistant'), card: shownCard }),
 ])
 
+// The only location that leaves the phone: no coordinates, no house number (ADR-0003).
+// Held to a narrow alphabet because it goes into the system prompt and search queries.
+export const zipCode = z.string().regex(/^\d{5}$/)
+export const placeName = z.string().max(60).regex(/^[\p{L}\p{M}0-9 .'-]+$/u)
+export const area = z.strictObject({
+  zip: zipCode.optional(),
+  neighbourhood: placeName.optional(),
+  street: placeName.optional(),
+})
+
 export const chatRequest = z.object({
   messages: z.array(historyItem).max(80),
   action: turnAction.optional(),
   cached: z.boolean().optional(),
+  area: area.optional(),
 })
 
+export type Area = z.infer<typeof area>
 export type TurnAction = z.infer<typeof turnAction>
 export type ShownCard = z.infer<typeof shownCard>
 export type HistoryItem = z.infer<typeof historyItem>

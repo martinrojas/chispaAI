@@ -98,6 +98,14 @@ export function StartScreen({ sendText, voice }: { sendText: (text: string) => v
 
       <footer className="meta flex flex-col gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
         <p>{topic.footer}</p>
+        <nav className="flex justify-center gap-5">
+          <a className="underline underline-offset-4" href="/about">
+            {topic.aboutLink}
+          </a>
+          <a className="underline underline-offset-4" href="/video">
+            {topic.videoLink}
+          </a>
+        </nav>
         <p>
           <strong className="text-foreground">{topic.poweredBy}</strong>
           <br />

@@ -5,6 +5,7 @@ import { topic } from '../src/topic'
 import { runAgent } from './agent'
 import { cachedTurn } from './cached'
 import type { Env } from './env'
+import { asksForPlan, planTurn } from './plan'
 import { isRedFlag } from './safety'
 
 const app = new Hono<{ Bindings: Env }>()
@@ -25,6 +26,7 @@ app.post('/api/chat', async (c) => {
       await emit('card', { id: crypto.randomUUID(), type: 'emergency', payload })
       return await emit('done', {})
     }
+    if (asksForPlan(text) && !action) return await planTurn(emit)
     if (cached) return await cachedTurn(history, emit)
     await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal })
   })

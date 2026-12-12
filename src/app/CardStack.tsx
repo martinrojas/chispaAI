@@ -45,7 +45,7 @@ export function CardStack({
               {i === 0 ? (
                 <CardView card={card} onAction={(action) => onAction(card.id, action)} onRetry={onRetry} />
               ) : (
-                <p className="truncate rounded-md border border-ink bg-muted px-4 py-2 shadow-card">
+                <p className="truncate rounded-md border border-outline bg-muted px-4 py-2 shadow-card">
                   {registry[card.type]?.meta.title(card.payload as never)}
                 </p>
               )}

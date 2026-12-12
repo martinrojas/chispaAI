@@ -19,7 +19,7 @@ export function VoiceDock({ large }: VoiceDockProps) {
         aria-label={topic.micLabel}
         title={topic.micLabel}
         className={cn(
-          'flex items-center justify-center border border-ink bg-primary text-primary-foreground shadow-stamp disabled:opacity-60',
+          'flex items-center justify-center border border-outline-control bg-primary text-primary-foreground shadow-stamp disabled:opacity-60',
           large ? 'size-32 rounded-md' : 'size-11 rounded-md',
         )}
       >

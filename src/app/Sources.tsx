@@ -47,7 +47,7 @@ export function Sources({ sources }: { sources: Source[] }) {
           </button>
           <dialog
             ref={dialog}
-            className="mx-auto mt-auto mb-0 w-full max-w-md rounded-md border border-ink bg-popover p-4 text-popover-foreground"
+            className="mx-auto mt-auto mb-0 w-full max-w-md rounded-md border border-outline bg-popover p-4 text-popover-foreground"
           >
             <h2 className="pb-3 font-display text-2xl font-bold">{topic.sourcesLabel}</h2>
             <SourceList sources={rest} />

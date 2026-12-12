@@ -38,4 +38,4 @@ Additional rules:
 
 | ID | Title | Status | Date | Supersedes / by |
 |----|-------|--------|------|-----------------|
-| _none yet_ | | | | |
+| [ADR-0001](0001-two-light-themes.md) | Bamboo Breeze as the default look, Latte as a switchable second | accepted | 2026-12-12 | |

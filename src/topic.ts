@@ -36,6 +36,8 @@ export const topic = {
   },
   thinking: 'Thinking it through',
   searching: 'Checking sources',
+  themeSwitchLabel: 'Change look',
+  themeNames: { bamboo: 'Bamboo Breeze', latte: 'Latte' },
   errorMessage: 'Something went wrong on our side. Your question is still here.',
   /** Who the agent is and what it helps with; worker/prompt.ts builds on this. */
   agentRole:

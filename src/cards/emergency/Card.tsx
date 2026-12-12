@@ -8,13 +8,13 @@ export default function EmergencyCard({ payload }: CardProps<Payload>) {
   return (
     <article
       role="alert"
-      className="flex flex-col gap-4 rounded-md border border-ink bg-destructive p-4 text-destructive-foreground shadow-card"
+      className="flex flex-col gap-4 rounded-md border border-outline-control bg-destructive p-4 text-destructive-foreground shadow-card"
     >
       <h2 className="font-display text-4xl leading-tight font-bold">{topic.emergencyTitle}</h2>
       <p>{payload.message}</p>
       <a
         href="tel:911"
-        className="flex min-h-14 items-center justify-center gap-2 rounded-md border border-ink bg-card font-display text-[22px] font-bold text-foreground shadow-stamp outline-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-md border border-outline-control bg-card font-display text-[22px] font-bold text-foreground shadow-stamp outline-none active:translate-x-(--press-x) active:translate-y-(--press-y) active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <Phone className="size-6" />
         {topic.emergencyCall}

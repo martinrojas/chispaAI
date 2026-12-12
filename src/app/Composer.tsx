@@ -6,12 +6,11 @@ import { topic } from '@/topic'
 
 export type SendProps = { sendText: (text: string) => void; busy?: boolean }
 
-/** `tiles` stacks them full width on the Start screen. */
-export function Chips({ sendText, busy, tiles }: SendProps & { tiles?: boolean }) {
+export function Chips({ sendText, busy }: SendProps) {
   return (
-    <div className={tiles ? 'flex w-full flex-col gap-3' : 'flex flex-wrap justify-center gap-2'}>
+    <div className="flex flex-wrap justify-center gap-2">
       {topic.chips.map((chip) => (
-        <Button key={chip} size={tiles ? 'default' : 'sm'} disabled={busy} onClick={() => sendText(chip)}>
+        <Button key={chip} size="sm" disabled={busy} onClick={() => sendText(chip)}>
           {chip}
         </Button>
       ))}

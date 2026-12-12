@@ -39,6 +39,8 @@ npm run dev
 - Voice through ElevenLabs: tap the mic, speak, tap again; the card's one-line summary is read
   back. Needs `ELEVEN_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
   Checked live in Chrome with a generated clip in place of the mic.
+- Start screen: **Call 911** in the header, one "What's your emergency?" card (mic, text box,
+  location, **Get my next step**) and six examples that fill the box without sending.
 - Location, on a tap only: **Use my location** (address from OpenStreetMap Nominatim) or a typed
   ZIP. Only ZIP, neighbourhood and street name reach the Worker; nothing is stored.
 - Pilot neighbourhood, used until a location is set: Decatur. Sample insurer: "Sample Health" (made up).

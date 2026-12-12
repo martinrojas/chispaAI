@@ -52,7 +52,7 @@ Coding agents start at [AGENTS.md](AGENTS.md).
 | [Shell goal](docs/plans/2026-12-12-chispa-ui/goal-shell.md) | What the first slice had to do, and the Latte theme |
 | [Addendum](docs/plans/2026-12-12-chispa-ui/goal-shell-addendum.md) | The Triage Copilot changes and **where teammates plug in** |
 | [Cards](docs/components.md) | How to add a card |
-| [Deploy](docs/plans/2026-12-12-chispa-ui/deploy.md) | Wrangler steps (on Martin's go-ahead) |
+| [Deploy](docs/guides/deploy.md) | Wrangler steps (on Martin's go-ahead) |
 
 **In Notion** (needs team access)
 

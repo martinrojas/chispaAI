@@ -65,7 +65,7 @@ vitest (`vitest.config.ts`, without the Cloudflare plugin); coverage: none enfor
 - `src/cards/<type>/` — one folder per card (see `docs/components.md`)
 - `worker/` — the Cloudflare Worker: routes, safety gate, agent loop, tools, prompt
 - `test/` — vitest
-- `docs/` — `decisions/`, `rules/`; `plans/` are working docs, disposable, distilled and
+- `docs/` — `decisions/`, `rules/`, `guides/` (deploy steps: `guides/deploy.md`); `plans/` are working docs, disposable, distilled and
   deleted by `close-plan` when asked
 - `wrangler.jsonc`, `vite.config.ts` — Worker and build config
 

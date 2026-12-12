@@ -5,6 +5,8 @@
   "compatibility_flags": ["nodejs_compat"],
   // The Worker keeps its first name so its secrets stay attached; the public address is the domain.
   "routes": [{ "pattern": "oh-shit.fyi", "custom_domain": true }],
+  // Adding a route turns workers.dev off by default; keep it as the second address.
+  "workers_dev": true,
   "assets": {
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]

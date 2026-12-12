@@ -36,7 +36,7 @@ npm run dev
   marked likely covered only when a searched page lists the plan's insurer.
 - Voice through ElevenLabs: tap the mic, speak, tap again; the card's one-line summary is read
   back. Needs `ELEVEN_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
-  Tested with a stubbed API only.
+  Checked live in Chrome with a generated clip in place of the mic.
 - Pilot neighbourhood: Decatur. Sample insurer: "Sample Health" (made up).
 
 ## Not built yet

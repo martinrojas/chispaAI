@@ -27,7 +27,7 @@ We will call ElevenLabs for both directions from the Worker, with tap-to-talk in
 ## Consequences
 - **Gains:** the key stays server-side; the same text path and red-flag gate serve voice and typing.
 - **Costs:** a voice turn adds two requests; the open routes can spend credits (ARCHITECTURE R1).
-- **Follow-ups:** passcode guard before sharing a link; check the real API once a key is set.
+- **Follow-ups:** passcode guard before sharing a link.
 
 ## Notes for agents
 - Rule this record owns: the browser never calls ElevenLabs or holds its key.

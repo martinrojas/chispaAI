@@ -15,8 +15,8 @@ export const cardTools: Tool[] = Object.entries(catalog)
   }))
 
 /**
- * The search seam: add Tavily tools here. The loop emits `status` with the
- * given words, calls run() and hands the returned text back to Claude.
+ * A tool that is not a card. The loop emits `status` with the given words,
+ * calls run() and hands the returned text back to Claude.
  */
 export type ExtraTool = {
   definition: Tool
@@ -24,4 +24,3 @@ export type ExtraTool = {
   run: (input: unknown, env: Env) => Promise<string>
 }
 
-export const extraTools: ExtraTool[] = []

@@ -35,6 +35,7 @@ export const topic = {
     referral_rule: 'Referrals',
   },
   thinking: 'Thinking it through',
+  searching: 'Checking sources',
   errorMessage: 'Something went wrong on our side. Your question is still here.',
   /** Who the agent is and what it helps with; worker/prompt.ts builds on this. */
   agentRole:

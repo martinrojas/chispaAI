@@ -51,6 +51,8 @@ export const topic = {
   examplesLabel: "Or tap what's closest",
   examples: ['Power is out', 'Someone got hurt', 'Locked out', 'Water leak', 'Car accident', 'A medical bill'],
   footer: 'Not medical or legal advice. Life in danger? Call 911.',
+  poweredBy: 'Powered by Claude and Tavily',
+  builtAt: 'Built at Claude Community x Tavily Build Day, Atlanta',
   locationAsk: 'Show my location for the dispatcher',
   locationLabel: 'Tell the dispatcher',
   locationNear: 'Approximately near',

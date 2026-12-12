@@ -96,7 +96,14 @@ export function StartScreen({ sendText, voice }: { sendText: (text: string) => v
         </section>
       </main>
 
-      <footer className="meta px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">{topic.footer}</footer>
+      <footer className="meta flex flex-col gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
+        <p>{topic.footer}</p>
+        <p>
+          <strong className="text-foreground">{topic.poweredBy}</strong>
+          <br />
+          {topic.builtAt}
+        </p>
+      </footer>
     </div>
   )
 }

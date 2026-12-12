@@ -10,6 +10,13 @@ describe('buildSystemPrompt', () => {
     expect(prompt).toContain('Never guess coverage')
   })
 
+  it('asks for official sources first and a page read before a phone number (ADR-0003)', () => {
+    const prompt = buildSystemPrompt('2026-12-12', true)
+    expect(prompt).toContain('scope "official" first')
+    expect(prompt).toContain('confirm it with read_page')
+    expect(prompt).toContain('at most three tools')
+  })
+
   it('asks for placeholder sources when search is off', () => {
     expect(buildSystemPrompt('2026-12-12', false)).toContain('You have no search yet')
   })

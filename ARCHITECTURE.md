@@ -36,7 +36,8 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 - TC1: keys live in `.dev.vars` or Wrangler secrets, never in the repo.
 - TC2: the event names and shapes in `src/lib/protocol.ts` are the seam teammates and voice build on.
 - TC3: `claude-opus-5-5` rejects a forced `tool_choice`; the prompt asks for the card and
-  `worker/agent.ts#runAgent` allows one correction, four rounds and 60 seconds.
+  `worker/agent.ts#runAgent` allows one correction, six rounds (two searches, one page read, the
+  card, one retry) and 60 seconds.
 - TC4: `@cloudflare/vite-plugin` stays on 1.x; 2.x does not read `wrangler.jsonc`.
 - TC5: card payloads carry no `id` or `type`; the Worker assigns the id.
 - TC6: ElevenLabs is called only from `worker/speech.ts`; see ADR-0002 (proposed).
@@ -54,7 +55,7 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 | System | Used for | On failure | Quirks and limits (pagination, rate limits, delays, auth) |
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
-| Tavily | Search and extract | Not built | Tools go in `worker/tools.ts#extraTools` |
+| Tavily | `search_web` and `read_page` (Extract) in `worker/search.ts` | The tool returns words; Claude gives general guidance and says so | `TAVILY_API_KEY`. Scope `official` (default) limits to `topic.officialSites`; `news` adds a time range. `read_page` only reads URLs search returned in the turn or official sites. Extract's `raw_content` field is from the docs, not yet checked live. See ADR-0003 (proposed) |
 | ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Live on 2026-12-12: `scribe_v3` accepted, WebM and MP4 transcribe |
 
 ## 6. Deliberate oddities and gotchas

@@ -40,3 +40,4 @@ Additional rules:
 |----|-------|--------|------|-----------------|
 | [ADR-0001](0001-two-light-themes.md) | Bamboo Breeze as the default look, Latte as a switchable second | accepted | 2026-12-12 | |
 | [ADR-0002](0002-elevenlabs-through-the-worker.md) | Voice through ElevenLabs, called only from the Worker | proposed | 2026-12-12 | |
+| [ADR-0003](0003-tavily-official-sites.md) | Tavily searches official sites first and reads a page before a number goes on a card | proposed | 2026-12-12 | |

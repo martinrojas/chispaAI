@@ -47,7 +47,8 @@ public OpenStreetMap Nominatim server directly; only the area goes to the Worker
 ## 4. Data and flows that cross boundaries
 - F1: chat turn: status card, then one `patch` with a validated card; any failure ends in an
   `error` card that Retry can resend.
-- F2: red flag: one `emergency` card, its `speak` line and `done`, with no model call; serves K2.
+- F2: red flag: one `emergency` card, its `speak` line and `done`, with no model call; serves K2. The card carries the person's words (`said`) for the text to 911; the
+  location block under the Call button is filled in the browser and nothing typed there is sent.
 - F3: voice turn: recording to `/api/transcribe`, the text goes through F1 or F2 as if typed, and
   the card's `speak` line goes to `/api/speak`.
 

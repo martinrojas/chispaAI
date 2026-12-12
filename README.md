@@ -30,7 +30,9 @@ npm run dev
 - Tavily web search (`worker/search.ts`): Claude searches before stating local facts, and the
   card's sources are pages the search returned. Needs `TAVILY_API_KEY`; without it, cards show
   labelled placeholder sources.
-- Red-flag phrases return a Call 911 card without calling Claude.
+- Red-flag phrases return a Call 911 card without calling Claude. Under the Call button,
+  **Tell the dispatcher** shows the address on a tap (or takes a typed place) and copies a text
+  for 911 under 140 characters.
 - A read-only sample insurance plan card ("Show my plan" button in the header).
   Claude also gets that sample plan in its prompt, so care answers give the copay; a place is
   marked likely covered only when a searched page lists the plan's insurer.

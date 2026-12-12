@@ -24,7 +24,7 @@ app.post('/api/chat', async (c) => {
     const newest = history.findLast((item) => item.role === 'user')
     const text = !newest ? '' : 'text' in newest ? newest.text : newest.action.label
     if (isRedFlag(text)) {
-      const payload = { message: topic.emergencyMessage }
+      const payload = { message: topic.emergencyMessage, said: text.trim().slice(0, 100) }
       await emit('card', { id: crypto.randomUUID(), type: 'emergency', payload })
       await emit('speak', { text: `${topic.emergencyTitle}. ${topic.emergencyMessage}` })
       return await emit('done', {})

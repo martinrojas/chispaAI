@@ -41,6 +41,7 @@ describe('safety gate', () => {
     expect(out).toContain('"type":"emergency"')
     expect(out).toContain('event: speak')
     expect(out).toContain('Call 911 now')
+    expect(out).toContain('"said":"he is not breathing"')
     expect(out).toContain('event: done')
     expect(runAgent).not.toHaveBeenCalled()
   })

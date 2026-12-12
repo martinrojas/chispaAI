@@ -24,6 +24,6 @@
 
 ## Before the URL is shared
 
-Build the passcode guard first (`DEMO_PASSCODE`, [full PRD](prd.md) section 8.1); **it does not
+Build the passcode guard first (`DEMO_PASSCODE`, [full PRD](../plans/2026-12-12-chispa-ui/prd.md) section 8.1); **it does not
 exist yet**, so setting the secret alone protects nothing. Without it, anyone with the
 link can spend the Claude and Tavily credits.

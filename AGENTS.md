@@ -51,7 +51,8 @@ These rules are stated once, here; the other documents point back to them.
 - Typecheck: `npm run typecheck`
 - Build: `npm run build`
 - Side effects: with `ANTHROPIC_API_KEY` in `.dev.vars`, every chat turn spends Claude
-  credits. `npx wrangler deploy` publishes a public URL; only on Martin's go-ahead.
+  credits; with `ELEVENLABS_API_KEY`, each mic take and spoken line spends ElevenLabs credits.
+  `npx wrangler deploy` publishes a public URL; only on Martin's go-ahead.
 - Safe validation path: `?cached=1` (fixtures, no Claude call), `/gallery`, and `npm test`
   (the Claude API is stubbed).
 - Deliberately absent: no linter or formatter is configured; do not invent a gate.

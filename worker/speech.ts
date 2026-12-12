@@ -1,4 +1,4 @@
-// ElevenLabs, called only from the Worker so the key never reaches the browser (TC1).
+// Called only from the Worker so the key never reaches the browser, see ADR-0002.
 import type { Env } from './env'
 
 const api = 'https://api.elevenlabs.io/v1'

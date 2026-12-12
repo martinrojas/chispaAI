@@ -24,5 +24,6 @@
 
 ## Before the URL is shared
 
-Turn on the passcode guard (`DEMO_PASSCODE`, full PRD section 8.1). Without it, anyone with the
+Build the passcode guard first (`DEMO_PASSCODE`, [full PRD](prd.md) section 8.1); **it does not
+exist yet**, so setting the secret alone protects nothing. Without it, anyone with the
 link can spend the Claude and Tavily credits.

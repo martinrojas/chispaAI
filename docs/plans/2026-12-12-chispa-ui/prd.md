@@ -1,6 +1,8 @@
 # ChispaAI: voice-first action-card chat (PRD and build plan)
 
 * **Date:** 2026-12-12
+* **Since written:** the product became Triage Copilot (see the [addendum](goal-shell-addendum.md)
+  and the [repo README](../../../README.md) for what is built). This stays the technical design.
 * **Status:** agreed direction from the brainstorm; not yet reviewed by fresh reviewers
 * **Goal:** a working demo for community day
 

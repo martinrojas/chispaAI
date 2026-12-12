@@ -32,6 +32,8 @@ that can be checked. API facts below were read from ElevenLabs' docs on 2026-12-
   with header `xi-api-key` and body `{ text, model_id }`, and returns the audio response.
 - `worker/index.ts`: `POST /api/speak`, zod `{ text: string, 1 to 300 chars }`. 503 without a key,
   502 on any non-2xx from ElevenLabs (log the status only).
+- `worker/index.ts`, red-flag branch: also emit `speak` with the emergency title and message;
+  add it to `test/safety.test.ts`. Live and cached turns already emit `speak`.
 - New `src/lib/player.ts`: one shared `Audio` element with `unlock()`, `play(text)`, `stop()`.
   It lives outside React so it survives the Start screen being replaced.
 - Check: `test/speech.test.ts` with `fetch` stubbed (key header, model, 300-char limit, 503);
@@ -55,9 +57,12 @@ that can be checked. API facts below were read from ElevenLabs' docs on 2026-12-
 - New `src/lib/useVoice.ts`, used once in `src/App.tsx`: owns the state (ready, listening,
   working, speaking, blocked), calls `sendText()` with the transcript, plays `speak`, stops
   audio on reset. An empty transcript returns to ready.
+- `src/lib/useChat.ts`: keep `speak` as `{ id, text }` with the card's id, so the same sentence
+  on a new card still plays and an old sentence never replays.
 - `src/app/VoiceDock.tsx`: enabled button driven by that state, on both screens. Show
   "You said: ..." under the large mic and in the footer. Tap while speaking: stop, then listen.
-- `src/topic.ts`: replace `micLabel` with labels for each state and the blocked message.
+- `src/topic.ts`: field names are a seam, so keep `micLabel` (new value) and add fields for the
+  other states and the blocked message.
 - Keep the theme rule (ADR-0001): no colour names in components; only the listening state pulses,
   and not with reduced motion.
 - Check: in Chrome on `localhost`, the first three "Done when" lines; then block the mic.
@@ -66,10 +71,8 @@ that can be checked. API facts below were read from ElevenLabs' docs on 2026-12-
 
 Above this is the demo. Below is finishing.
 
-## Step 4: emergency speech and docs
+## Step 4: docs
 
-- `worker/index.ts`: the red-flag branch also emits `speak` with the emergency title and message.
-  Add it to `test/safety.test.ts`.
 - `PRODUCT.md` NG5, `ARCHITECTURE.md` (the two routes, ElevenLabs as an integration, risk R1),
   `README.md`, `AGENTS.md` side effects, `docs/guides/deploy.md`
   (`npx wrangler secret put ELEVENLABS_API_KEY`).

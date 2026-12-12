@@ -1,5 +1,5 @@
 ---
-name: Triage Copilot architecture
+name: oh-shit.fyi (Triage Copilot) architecture
 version: 0.1.0
 last_reviewed: 2026-12-12
 owner: Martin

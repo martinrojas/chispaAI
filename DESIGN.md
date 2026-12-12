@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: Triage Copilot
+name: oh-shit.fyi (Triage Copilot)
 description: NextSteps Latte - warm paper ground, ink-outlined cards, one brick accent
 colors:
   primary: "#d4a574"

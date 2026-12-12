@@ -1,8 +1,8 @@
 // The one topic config file.
 // The field names are a seam (voice and the prompt read them); change values only.
 export const topic = {
-  name: 'Triage Copilot',
-  promise: "Tell me what happened. I'll give you the next step.",
+  name: 'oh-shit.fyi',
+  promise: "Something just went wrong? Tell me what happened. I'll give you the next step.",
   disclaimer: 'Not medical or legal advice. Call 911 for life-threatening emergencies.',
   neighbourhood: 'Decatur',
   chips: ['Power is out after the storm', 'Someone got hurt', 'A medical bill arrived'],

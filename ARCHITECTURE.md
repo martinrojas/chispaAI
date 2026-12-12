@@ -19,7 +19,9 @@ owner: Martin
 A React single-page app and one Cloudflare Worker (Hono) on the same origin. The browser posts
 the conversation to `POST /api/chat`; the Worker streams card events back and calls the Claude
 Messages API. Voice adds `POST /api/transcribe` (audio in, text out) and `POST /api/speak` (text
-in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin's go-ahead
+in, audio out), both calling ElevenLabs. `GET /api/nearby` returns at most one official
+item from the past day for the set area, or 204. Location is found in the browser, which calls the
+public OpenStreetMap Nominatim server directly; only the area goes to the Worker. It is deployed with Wrangler, on Martin's go-ahead
 (`docs/guides/deploy.md`).
 
 ## 2. Boundaries and responsibilities
@@ -31,6 +33,7 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 | BD3 | `worker/safety.ts` | Red-flag matching | Run after, or depend on, a model call | Called first in `worker/index.ts`; serves K2 |
 | BD4 | Claude | Card payloads | Write UI code or raw layout | Payloads are validated with zod |
 | BD5 | Browser actions | `call`, `directions`, `link`, `copy` | Call the agent | Only `reply` starts a turn |
+| BD6 | Location | Coordinates and house number stay in the browser; the Worker gets `area` (ZIP, neighbourhood, street name) | Store location anywhere, or send `area` unvalidated | `src/lib/location.ts#toArea`, `src/lib/protocol.ts#area`; ADR-0004 |
 
 ## 3. Technical constraints and invariants
 - TC1: keys live in `.dev.vars` or Wrangler secrets, never in the repo.
@@ -46,7 +49,8 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 ## 4. Data and flows that cross boundaries
 - F1: chat turn: status card, then one `patch` with a validated card; any failure ends in an
   `error` card that Retry can resend.
-- F2: red flag: one `emergency` card, its `speak` line and `done`, with no model call; serves K2.
+- F2: red flag: one `emergency` card, its `speak` line and `done`, with no model call; serves K2. The card carries the person's words (`said`) for the text to 911; the
+  location block under the Call button is filled in the browser and nothing typed there is sent.
 - F3: voice turn: recording to `/api/transcribe`, the text goes through F1 or F2 as if typed, and
   the card's `speak` line goes to `/api/speak`.
 
@@ -55,7 +59,8 @@ in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin
 | System | Used for | On failure | Quirks and limits (pagination, rate limits, delays, auth) |
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
-| Tavily | `search_web` and `read_page` (Extract) in `worker/search.ts` | The tool returns words; Claude gives general guidance and says so | `TAVILY_API_KEY`. Scope `official` (default) limits to `topic.officialSites`; `news` adds a time range. `read_page` only reads URLs search returned in the turn or official sites. Extract's `raw_content` field is from the docs, not yet checked live. See ADR-0003 (proposed) |
+| Tavily | `search_web` and `read_page` (Extract) in `worker/search.ts`; Happening now in `worker/nearby.ts` (news, past day, its own official-domain list) | Search: the tool returns words; Claude gives general guidance and says so. Happening now: the row is hidden | `TAVILY_API_KEY`. Scope `official` (default) limits to `topic.officialSites`; `news` adds a time range. `read_page` only reads URLs search returned in the turn or official sites. Extract's `raw_content` field is from the docs, not yet checked live. See ADR-0003 (proposed). Happening now is cached 10 minutes per ZIP and sends no message text, street or coordinates; its domain list is a proposal (`PRODUCT.md` Q9) |
+| Nominatim (public OSM server) | Address from coordinates, place name from a ZIP; called from the browser | The ZIP field; a ZIP is kept without its name | Receives the exact coordinates and the person's IP. No periodic or bulk use, about 1 request per second for the whole app: prototype only (ADR-0004) |
 | ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Live on 2026-12-12: `scribe_v3` accepted, WebM and MP4 transcribe |
 
 ## 6. Deliberate oddities and gotchas

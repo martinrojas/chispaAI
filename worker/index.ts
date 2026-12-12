@@ -1,11 +1,12 @@
 import { Hono } from 'hono'
 import { streamSSE } from 'hono/streaming'
 import { z } from 'zod'
-import { chatRequest, type Emit, type HistoryItem } from '../src/lib/protocol'
+import { chatRequest, nearbyQuery, type Emit, type HistoryItem } from '../src/lib/protocol'
 import { topic } from '../src/topic'
 import { runAgent } from './agent'
 import { cachedTurn } from './cached'
 import type { Env } from './env'
+import { findNearby } from './nearby'
 import { asksForPlan, planTurn } from './plan'
 import { isRedFlag } from './safety'
 import { speak, transcribe } from './speech'
@@ -16,7 +17,7 @@ app.post('/api/chat', async (c) => {
   const body = chatRequest.safeParse(await c.req.json().catch(() => null))
   if (!body.success) return c.json({ error: 'Bad request' }, 400)
 
-  const { messages, action, cached } = body.data
+  const { messages, action, cached, area } = body.data
   const history: HistoryItem[] = action ? [...messages, { role: 'user', action }] : messages
 
   return streamSSE(c, async (stream) => {
@@ -24,15 +25,38 @@ app.post('/api/chat', async (c) => {
     const newest = history.findLast((item) => item.role === 'user')
     const text = !newest ? '' : 'text' in newest ? newest.text : newest.action.label
     if (isRedFlag(text)) {
-      const payload = { message: topic.emergencyMessage }
+      const payload = { message: topic.emergencyMessage, said: text.trim().slice(0, 100) }
       await emit('card', { id: crypto.randomUUID(), type: 'emergency', payload })
       await emit('speak', { text: `${topic.emergencyTitle}. ${topic.emergencyMessage}` })
       return await emit('done', {})
     }
     if (asksForPlan(text) && !action) return await planTurn(emit)
     if (cached) return await cachedTurn(history, emit)
-    await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal })
+    await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal, area })
   })
+})
+
+app.get('/api/nearby', async (c) => {
+  const query = nearbyQuery.safeParse(c.req.query())
+  if (!query.success) return c.json({ error: 'Bad request' }, 400)
+  if (!c.env.TAVILY_API_KEY) return c.body(null, 204)
+
+  // Cached 10 minutes per ZIP. The Workers cache is absent under vitest.
+  const cache = (globalThis.caches as (CacheStorage & { default?: Cache }) | undefined)?.default
+  const key = `https://nearby.cache/${encodeURIComponent(query.data.zip ?? query.data.neighbourhood!)}`
+  const hit = await cache?.match(key)
+  if (hit) return new Response(hit.body, hit)
+
+  try {
+    const item = await findNearby(c.env, query.data)
+    const response = item ? Response.json(item) : new Response(null, { status: 204 })
+    response.headers.set('cache-control', 'max-age=600')
+    await cache?.put(key, response.clone())
+    return response
+  } catch (error) {
+    console.error('nearby failed', error instanceof Error ? error.name : 'unknown')
+    return c.body(null, 204)
+  }
 })
 
 const speakRequest = z.object({ text: z.string().min(1).max(300) })

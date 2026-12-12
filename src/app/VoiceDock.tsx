@@ -19,10 +19,11 @@ const labels: Record<VoiceState, string> = {
   blocked: topic.micBlockedLabel,
 }
 
-export type VoiceDockProps = { voice: Voice; busy?: boolean; large?: boolean }
+export type VoiceDockProps = { voice: Voice; busy?: boolean; large?: boolean; readyLabel?: string }
 
-export function VoiceDock({ voice, busy, large }: VoiceDockProps) {
+export function VoiceDock({ voice, busy, large, readyLabel }: VoiceDockProps) {
   const { state } = voice
+  const label = state === 'ready' && readyLabel ? readyLabel : labels[state]
   const Icon = icons[state]
   // A message sent mid-turn is dropped, so no new take while a card loads.
   const disabled = state === 'working' || (!!busy && state !== 'listening' && state !== 'speaking')
@@ -32,8 +33,8 @@ export function VoiceDock({ voice, busy, large }: VoiceDockProps) {
         type="button"
         disabled={disabled}
         onClick={voice.toggle}
-        aria-label={labels[state]}
-        title={labels[state]}
+        aria-label={label}
+        title={label}
         className={cn(
           'flex items-center justify-center rounded-md border border-outline-control bg-primary text-primary-foreground shadow-stamp outline-none active:translate-x-(--press-x) active:translate-y-(--press-y) active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60',
           large ? 'size-32' : 'size-11',
@@ -42,7 +43,7 @@ export function VoiceDock({ voice, busy, large }: VoiceDockProps) {
       >
         <Icon className={large ? 'size-14' : 'size-5'} />
       </button>
-      {large && <span className="meta">{labels[state]}</span>}
+      {large && <span className="meta">{label}</span>}
     </div>
   )
 }

@@ -32,18 +32,27 @@ npm run dev
   happening now, and reads the page with Tavily Extract before it puts a phone number or hours on
   a card. Sources are pages the search returned. Needs `TAVILY_API_KEY`; without it, cards show
   labelled placeholder sources.
-- Red-flag phrases return a Call 911 card without calling Claude.
+- Red-flag phrases return a Call 911 card without calling Claude. Under the Call button,
+  **Tell the dispatcher** shows the address on a tap (or takes a typed place) and copies a text
+  for 911 under 140 characters.
 - A read-only sample insurance plan card ("Show my plan" button in the header).
   Claude also gets that sample plan in its prompt, so care answers give the copay; a place is
   marked likely covered only when a searched page lists the plan's insurer.
 - Voice through ElevenLabs: tap the mic, speak, tap again; the card's one-line summary is read
   back. Needs `ELEVEN_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
   Checked live in Chrome with a generated clip in place of the mic.
-- Pilot neighbourhood: Decatur. Sample insurer: "Sample Health" (made up).
+- **Happening now**: with an area set, one item from official sites in the past day (Tavily news
+  search), or nothing. The site list is a proposal.
+- Start screen: **Call 911** in the header, one "What's your emergency?" card (mic, text box,
+  location, **Get my next step**) and six examples that fill the box without sending.
+- Location, on a tap only: **Use my location** (address from OpenStreetMap Nominatim) or a typed
+  ZIP. Only ZIP, neighbourhood and street name reach the Worker; nothing is stored.
+- Pilot neighbourhood, used until a location is set: Decatur. Sample insurer: "Sample Health" (made up).
 
 ## Not built yet
 
 - A check in code that every source on a card came from a search result (the prompt asks for it).
+- A Tavily Extract check of a Happening now item.
 - Plan and bill upload, care-level rules, clinic matching, bill checks.
 - The passcode guard.
 

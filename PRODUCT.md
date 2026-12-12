@@ -52,7 +52,7 @@ Deliberately **not** done. Agents must not add these, even if helpful.
 | Cached mode | `?cached=1`, fixed cards with no Claude call | Live mode |
 
 ## 6. Constraints
-- K1: every screen with a card says it is not medical or legal advice — team PRD.
+- K1: all cards carry a short "not medical or legal advice" line — team PRD.
 - K2: a red flag returns a Call 911 card and nothing else runs — team PRD.
 - K3: never invent phone numbers, addresses or hours — team PRD; enforced only by the prompt.
 - K4: uploaded documents live only in the session — team PRD; upload is not built (inferred, not verified).
@@ -77,6 +77,8 @@ validate them and generate tests from their examples.
 - Q3: the step and summary cards inline their labels instead of using `src/topic.ts`; move them? — owner: Martin, needed by: before a topic or language change
 - Q4: which sample insurer and plan? "Sample Health" is made up. — owner: Jose, needed by: plan upload
 - Q5: which hackathon track? — owner: team, needed by: submission
+- Q6: confirm this draft of §1–7, including G3, K4, and the S1–S3 owners in §7 (read from the idea tags in Notion, not an assignment). — owner: Martin, needed by: before the doc is `active`
+- Q7: does one disclaimer bar above the card stack satisfy K1, or must each card carry the line? — owner: Martin, needed by: submission
 
 ## 9. Maintaining this file
 - Write only what code cannot tell you; mark sections that do not apply

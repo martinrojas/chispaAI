@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import app from '../worker/index'
 
-const env = { ELEVENLABS_API_KEY: 'test-key' }
+const env = { ELEVEN_API_KEY: 'test-key' }
 const stub = (response: () => Response) => {
   const fetch = vi.fn(async (_url: string, _init: RequestInit) => response())
   vi.stubGlobal('fetch', fetch)

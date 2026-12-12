@@ -10,7 +10,7 @@ const transcribeModels = ['scribe_v3', 'scribe_v2']
 export function speak(text: string, env: Env) {
   return fetch(`${api}/text-to-speech/${voiceId}/stream?output_format=mp3_44100_64`, {
     method: 'POST',
-    headers: { 'xi-api-key': env.ELEVENLABS_API_KEY!, 'content-type': 'application/json' },
+    headers: { 'xi-api-key': env.ELEVEN_API_KEY!, 'content-type': 'application/json' },
     body: JSON.stringify({ text, model_id: speakModel }),
   })
 }
@@ -25,7 +25,7 @@ export async function transcribe(audio: Blob, env: Env) {
     form.set('tag_audio_events', 'false')
     return fetch(`${api}/speech-to-text`, {
       method: 'POST',
-      headers: { 'xi-api-key': env.ELEVENLABS_API_KEY! },
+      headers: { 'xi-api-key': env.ELEVEN_API_KEY! },
       body: form,
     })
   }

@@ -35,7 +35,7 @@ npm run dev
   Claude also gets that sample plan in its prompt, so care answers give the copay; a place is
   marked likely covered only when a searched page lists the plan's insurer.
 - Voice through ElevenLabs: tap the mic, speak, tap again; the card's one-line summary is read
-  back. Needs `ELEVENLABS_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
+  back. Needs `ELEVEN_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
   Tested with a stubbed API only.
 - Pilot neighbourhood: Decatur. Sample insurer: "Sample Health" (made up).
 

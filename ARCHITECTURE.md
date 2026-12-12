@@ -54,7 +54,7 @@ in, audio out), both calling ElevenLabs. It runs locally.
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
 | Tavily | Search and extract | Not built | Tools go in `worker/tools.ts#extraTools` |
-| ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVENLABS_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Not yet run against the real API |
+| ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Not yet run against the real API |
 
 ## 6. Deliberate oddities and gotchas
 - GO1: `src/cards/catalog.ts` globs card folders so a new card needs no Worker change; it only

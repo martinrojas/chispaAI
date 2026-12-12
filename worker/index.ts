@@ -40,7 +40,7 @@ const speakRequest = z.object({ text: z.string().min(1).max(300) })
 app.post('/api/speak', async (c) => {
   const body = speakRequest.safeParse(await c.req.json().catch(() => null))
   if (!body.success) return c.json({ error: 'Bad request' }, 400)
-  if (!c.env.ELEVENLABS_API_KEY) return c.json({ error: 'Voice unavailable' }, 503)
+  if (!c.env.ELEVEN_API_KEY) return c.json({ error: 'Voice unavailable' }, 503)
 
   const response = await speak(body.data.text, c.env).catch(() => undefined)
   if (!response?.ok) {
@@ -57,7 +57,7 @@ app.post('/api/transcribe', async (c) => {
   if (!type.startsWith('audio/')) return c.json({ error: 'Bad request' }, 400)
   // Refuse a declared oversize before reading it; the real size is checked again after.
   if (Number(c.req.header('content-length')) > maxRecording) return c.json({ error: 'Too large' }, 413)
-  if (!c.env.ELEVENLABS_API_KEY) return c.json({ error: 'Voice unavailable' }, 503)
+  if (!c.env.ELEVEN_API_KEY) return c.json({ error: 'Voice unavailable' }, 503)
   const audio = await c.req.arrayBuffer()
   if (audio.byteLength === 0) return c.json({ error: 'Bad request' }, 400)
   if (audio.byteLength > maxRecording) return c.json({ error: 'Too large' }, 413)

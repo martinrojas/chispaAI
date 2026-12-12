@@ -1,4 +1,4 @@
-// Where the person is. Coordinates and the house number stay in the browser (ADR-0003).
+// Where the person is. Coordinates and the house number stay in the browser (ADR-0004).
 import { z } from 'zod'
 import { topic } from '../topic'
 import { placeName, zipCode, type Area } from './protocol'

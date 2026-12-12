@@ -5,14 +5,14 @@ import type { Area, Emit, HistoryItem } from '../src/lib/protocol'
 import { topic } from '../src/topic'
 import type { Env } from './env'
 import { buildSystemPrompt } from './prompt'
-import { searchTool } from './search'
-import { cardTools } from './tools'
+import { readPageTool, searchTool } from './search'
+import { cardTools, type TurnContext } from './tools'
 
 type MessageParam = Anthropic.Beta.Messages.BetaMessageParam
 type ToolUse = Anthropic.Beta.Messages.BetaToolUseBlock
 
-// Two searches, the card, and one retry of an invalid card.
-const MAX_ROUNDS = 5
+// Two searches, one page read, the card, and one retry of an invalid card.
+const MAX_ROUNDS = 6
 const TURN_TIMEOUT_MS = 60_000
 
 /** The browser's compact history as plain-text turns. */
@@ -65,7 +65,8 @@ export async function runAgent({
   try {
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 })
     // Without the key the tool is not offered and the prompt asks for labelled placeholder sources.
-    const extraTools = env.TAVILY_API_KEY ? [searchTool] : []
+    const extraTools = env.TAVILY_API_KEY ? [searchTool, readPageTool] : []
+    const turn: TurnContext = { seenUrls: new Set() }
     const system = buildSystemPrompt(new Date().toISOString().slice(0, 10), extraTools.length > 0, area)
     const tools = [...cardTools, ...extraTools.map((tool) => tool.definition)]
     const deadline = AbortSignal.any([signal, AbortSignal.timeout(TURN_TIMEOUT_MS)])
@@ -121,7 +122,7 @@ export async function runAgent({
         const extra = extraTools.find((tool) => tool.definition.name === call.name)
         if (extra) {
           await emit('status', { text: extra.status })
-          result = await extra.run(call.input, env)
+          result = await extra.run(call.input, env, turn)
         } else {
           result = `Unknown tool ${call.name}`
           isError = true

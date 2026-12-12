@@ -14,6 +14,9 @@ export const cardTools: Tool[] = Object.entries(catalog)
     input_schema: z.toJSONSchema(card.schema) as Tool['input_schema'],
   }))
 
+/** What one turn's tools share: the URLs search returned, so a page read stays on them. */
+export type TurnContext = { seenUrls: Set<string> }
+
 /**
  * A tool that is not a card. The loop emits `status` with the given words,
  * calls run() and hands the returned text back to Claude.
@@ -21,6 +24,6 @@ export const cardTools: Tool[] = Object.entries(catalog)
 export type ExtraTool = {
   definition: Tool
   status: string
-  run: (input: unknown, env: Env) => Promise<string>
+  run: (input: unknown, env: Env, turn: TurnContext) => Promise<string>
 }
 

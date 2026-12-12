@@ -27,8 +27,10 @@ npm run dev
 ## What works today
 
 - Chat with Claude (`claude-opus-5-5`) through one Cloudflare Worker; cards stream in.
-- Tavily web search (`worker/search.ts`): Claude searches before stating local facts, and the
-  card's sources are pages the search returned. Needs `TAVILY_API_KEY`; without it, cards show
+- Tavily web search (`worker/search.ts`): Claude searches official sites first (county, city,
+  Georgia agencies, DNR wildlife, Georgia Power, weather.gov), uses recent news for what is
+  happening now, and reads the page with Tavily Extract before it puts a phone number or hours on
+  a card. Sources are pages the search returned. Needs `TAVILY_API_KEY`; without it, cards show
   labelled placeholder sources.
 - Red-flag phrases return a Call 911 card without calling Claude. Under the Call button,
   **Tell the dispatcher** shows the address on a tap (or takes a typed place) and copies a text
@@ -49,7 +51,8 @@ npm run dev
 
 ## Not built yet
 
-- Tavily extract (also the planned check of a Happening now item), and a check that every source on a card came from a search result.
+- A check in code that every source on a card came from a search result (the prompt asks for it).
+- A Tavily Extract check of a Happening now item.
 - Plan and bill upload, care-level rules, clinic matching, bill checks.
 - The passcode guard.
 

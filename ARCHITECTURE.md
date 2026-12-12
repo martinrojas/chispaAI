@@ -33,13 +33,14 @@ public OpenStreetMap Nominatim server directly; only the area goes to the Worker
 | BD3 | `worker/safety.ts` | Red-flag matching | Run after, or depend on, a model call | Called first in `worker/index.ts`; serves K2 |
 | BD4 | Claude | Card payloads | Write UI code or raw layout | Payloads are validated with zod |
 | BD5 | Browser actions | `call`, `directions`, `link`, `copy` | Call the agent | Only `reply` starts a turn |
-| BD6 | Location | Coordinates and house number stay in the browser; the Worker gets `area` (ZIP, neighbourhood, street name) | Store location anywhere, or send `area` unvalidated | `src/lib/location.ts#toArea`, `src/lib/protocol.ts#area`; ADR-0003 |
+| BD6 | Location | Coordinates and house number stay in the browser; the Worker gets `area` (ZIP, neighbourhood, street name) | Store location anywhere, or send `area` unvalidated | `src/lib/location.ts#toArea`, `src/lib/protocol.ts#area`; ADR-0004 |
 
 ## 3. Technical constraints and invariants
 - TC1: keys live in `.dev.vars` or Wrangler secrets, never in the repo.
 - TC2: the event names and shapes in `src/lib/protocol.ts` are the seam teammates and voice build on.
 - TC3: `claude-opus-5-5` rejects a forced `tool_choice`; the prompt asks for the card and
-  `worker/agent.ts#runAgent` allows one correction, four rounds and 60 seconds.
+  `worker/agent.ts#runAgent` allows one correction, six rounds (two searches, one page read, the
+  card, one retry) and 60 seconds.
 - TC4: `@cloudflare/vite-plugin` stays on 1.x; 2.x does not read `wrangler.jsonc`.
 - TC5: card payloads carry no `id` or `type`; the Worker assigns the id.
 - TC6: ElevenLabs is called only from `worker/speech.ts`; see ADR-0002 (proposed).
@@ -58,8 +59,8 @@ public OpenStreetMap Nominatim server directly; only the area goes to the Worker
 | System | Used for | On failure | Quirks and limits (pagination, rate limits, delays, auth) |
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
-| Tavily | Agent search (`worker/search.ts`) and Happening now (`worker/nearby.ts`: news, past day, official domains only) | Search: Claude gives general guidance. Happening now: the row is hidden | `TAVILY_API_KEY`. Happening now is cached 10 minutes per ZIP and sends no message text, street or coordinates. Its domain list is a proposal (`PRODUCT.md` Q9). Extract is not built |
-| Nominatim (public OSM server) | Address from coordinates, place name from a ZIP; called from the browser | The ZIP field; a ZIP is kept without its name | Receives the exact coordinates and the person's IP. No periodic or bulk use, about 1 request per second for the whole app: prototype only (ADR-0003) |
+| Tavily | `search_web` and `read_page` (Extract) in `worker/search.ts`; Happening now in `worker/nearby.ts` (news, past day, its own official-domain list) | Search: the tool returns words; Claude gives general guidance and says so. Happening now: the row is hidden | `TAVILY_API_KEY`. Scope `official` (default) limits to `topic.officialSites`; `news` adds a time range. `read_page` only reads URLs search returned in the turn or official sites. Extract's `raw_content` field is from the docs, not yet checked live. See ADR-0003 (proposed). Happening now is cached 10 minutes per ZIP and sends no message text, street or coordinates; its domain list is a proposal (`PRODUCT.md` Q9) |
+| Nominatim (public OSM server) | Address from coordinates, place name from a ZIP; called from the browser | The ZIP field; a ZIP is kept without its name | Receives the exact coordinates and the person's IP. No periodic or bulk use, about 1 request per second for the whole app: prototype only (ADR-0004) |
 | ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Live on 2026-12-12: `scribe_v3` accepted, WebM and MP4 transcribe |
 
 ## 6. Deliberate oddities and gotchas

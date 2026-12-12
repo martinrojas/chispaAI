@@ -1,5 +1,5 @@
 ---
-id: ADR-0003
+id: ADR-0004
 title: Public Nominatim for the prototype
 status: proposed
 date: 2026-12-12
@@ -10,7 +10,7 @@ superseded_by:
 relates_to: [NG3, K3, BD6]
 ---
 
-# ADR-0003: Public Nominatim for the prototype
+# ADR-0004: Public Nominatim for the prototype
 
 ## Context
 Answers and the Call 911 card need a street address or an area. The phone gives coordinates

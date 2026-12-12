@@ -13,7 +13,7 @@ export const historyItem = z.union([
   z.object({ role: z.literal('assistant'), card: shownCard }),
 ])
 
-// The only location that leaves the phone: no coordinates, no house number (ADR-0003).
+// The only location that leaves the phone: no coordinates, no house number (ADR-0004).
 // Held to a narrow alphabet because it goes into the system prompt and search queries.
 export const zipCode = z.string().regex(/^\d{5}$/)
 export const placeName = z.string().max(60).regex(/^[\p{L}\p{M}0-9 .'-]+$/u)

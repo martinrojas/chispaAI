@@ -84,7 +84,7 @@ validate them and generate tests from their examples.
 - Q6: confirm this draft of §1–7, including G3, K4, and the S1–S3 owners in §7 (read from the idea tags in Notion, not an assignment). — owner: Martin, needed by: before the doc is `active`
 - Q7: does one disclaimer bar above the card stack satisfy K1, or must each card carry the line? — owner: Martin, needed by: submission
 - Q8: which geocoding provider for launch, and who pays? The public Nominatim server is for the
-  prototype only (ADR-0003). — owner: Natalia, needed by: launch
+  prototype only (ADR-0004). — owner: Natalia, needed by: launch
 - Q9: which official sites are on the Happening now allowlist, and who keeps it current? —
   owner: team, needed by: launch
 - Q10: should Happening now ever show two items during a big storm? — owner: Natalia, needed by: launch

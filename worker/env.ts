@@ -5,4 +5,5 @@ export type Env = {
   // Per-visitor rate limits (ADR-0005); absent in local dev and tests.
   CHAT_LIMIT?: RateLimit
   API_LIMIT?: RateLimit
+  EMERGENCY_LIMIT?: RateLimit
 }

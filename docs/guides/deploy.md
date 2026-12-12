@@ -28,7 +28,8 @@ There is no passcode: anyone with the link can use the app. Two things limit the
 ([ADR-0005](../decisions/0005-per-visitor-rate-limit.md)):
 
 - **Per-visitor rate limits** ship in `wrangler.jsonc` (`ratelimits`): 10 chat turns a minute
-  and 30 voice or nearby requests a minute for each IP address. A `namespace_id` is unique
-  across the Cloudflare account, so no other Worker on the account may use `1001` or `1002`.
+  and 30 voice or nearby requests a minute for each IP address; the spoken emergency line
+  has its own limit of 10 a minute. A `namespace_id` is unique
+  across the Cloudflare account, so no other Worker on the account may use `1001`, `1002` or `1003`.
 - **Spending limits** at Anthropic, Tavily and ElevenLabs are the ceiling; confirm each is set.
   The rate limit slows one visitor down; it does not cap a day's total.

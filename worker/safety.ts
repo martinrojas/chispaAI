@@ -18,5 +18,5 @@ export function isRedFlag(text: string): boolean {
   return RED_FLAGS.some((flag) => flag.test(normal))
 }
 
-/** The one line spoken on a red flag. `/api/speak` never limits it (ADR-0005). */
+/** The one line spoken on a red flag. `/api/speak` gives it a limit of its own (ADR-0005). */
 export const emergencyLine = `${topic.emergencyTitle}. ${topic.emergencyMessage}`

@@ -28,8 +28,10 @@ limits are already set at each provider.
 We will limit each visitor, by IP address, with the Workers Rate Limiting binding: 10 chat
 turns a minute that reach Claude, and 30 requests a minute shared by speak, transcribe and
 nearby. Each route checks its limit right before its paid call, so requests that cost nothing
-are never counted. The emergency turn and its spoken line are never limited, and a limiter
-that fails lets the request through.
+are never counted. The emergency turn is never limited. Its spoken line does not share the
+30-a-minute limit: it has its own, 10 a minute, because the Workers cache that holds its audio
+does nothing on the `workers.dev` address and an unlimited line could be looped to spend
+ElevenLabs credits. A limiter that fails lets the request through.
 
 ## Consequences
 - **Gains:** one visitor cannot spend credits quickly; no passcode; the limits are in `wrangler.jsonc`.
@@ -42,7 +44,7 @@ that fails lets the request through.
 
 ## Notes for agents
 - Rule this record owns (state it once, here): a paid call is preceded by
-  `worker/limit.ts#overLimit`; a red-flag turn and `worker/safety.ts#emergencyLine` are never limited.
+  `worker/limit.ts#overLimit`; a red-flag turn is never limited, and `worker/safety.ts#emergencyLine` has its own limit.
 - Where code depends on it: see comment `ADR-0005` in `worker/index.ts`, `worker/limit.ts`,
   `worker/safety.ts`, `worker/env.ts` and `wrangler.jsonc`.
 - Revisit if: a new paid route is added, or the provider spending limits are removed.

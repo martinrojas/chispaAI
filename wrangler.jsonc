@@ -10,7 +10,8 @@
   // Per-visitor limits on the paid routes (ADR-0005). A namespace_id is unique across the account.
   "ratelimits": [
     { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
-    { "name": "API_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
+    { "name": "API_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    { "name": "EMERGENCY_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }
   ],
   "assets": {
     "not_found_handling": "single-page-application",

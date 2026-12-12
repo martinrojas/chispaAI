@@ -77,12 +77,12 @@ app.post('/api/speak', async (c) => {
   if (!body.success) return c.json({ error: 'Bad request' }, 400)
   if (!c.env.ELEVEN_API_KEY) return c.json({ error: 'Voice unavailable' }, 503)
 
-  // The emergency line is fixed text: never limited, and cached so repeats cost nothing (ADR-0005).
+  // The emergency line never shares the busy limit; it has its own, and a cache where there is one (ADR-0005).
   const emergency = body.data.text === emergencyLine
   const cache = emergency ? workersCache() : undefined
   const hit = await cache?.match(emergencyAudio)
   if (hit) return new Response(hit.body, hit)
-  if (!emergency && (await overLimit(c.env.API_LIMIT, visitor(c)))) return c.json(tooMany, 429)
+  if (await overLimit(emergency ? c.env.EMERGENCY_LIMIT : c.env.API_LIMIT, visitor(c))) return c.json(tooMany, 429)
 
   const response = await speak(body.data.text, c.env).catch(() => undefined)
   if (!response?.ok) {

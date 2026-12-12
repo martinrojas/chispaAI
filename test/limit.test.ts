@@ -130,6 +130,14 @@ describe('shared limit', () => {
     expect(mocks.speak).toHaveBeenCalledTimes(1)
   })
 
+  it('the emergency line has its own limit, so it cannot be looped for free', async () => {
+    const EMERGENCY_LIMIT = limiter(false)
+    const response = await post('/api/speak', { text: emergencyLine }, { ...keys, EMERGENCY_LIMIT })
+    expect(response.status).toBe(429)
+    expect(EMERGENCY_LIMIT.limit).toHaveBeenCalledWith({ key: IP })
+    expect(mocks.speak).not.toHaveBeenCalled()
+  })
+
   it('the emergency line is cached', async () => {
     stubCache()
     for (let i = 0; i < 2; i++) {

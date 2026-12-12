@@ -106,6 +106,6 @@
 - `[UNVERIFIED]` `cf-connecting-ip` is the visitor's IP on the custom domain `oh-shit.fyi` (Cloudflare documents it for all proxied requests).
 - `[ACK]` Per-minute limits, approximate per-location counts, and IP-as-person are accepted costs; provider spending limits are the ceiling.
 - `cached` is client-supplied; exempting it is safe because `worker/cached.ts#cachedTurn` calls no paid API.
-- The emergency line is exempt on `/api/speak`; it is fixed text and its audio is cached, so the exemption cannot speak other text or spend credits on repeats.
+- The emergency line does not share `API_LIMIT` on `/api/speak`. Final review: the Workers cache does nothing on `workers.dev`, so the line has its own limiter, `EMERGENCY_LIMIT` (10 per 60 s, namespace `"1003"`), checked after the cache hit.
 
 Spec check: round 1, 3 Majors and 1 Minor, all fixed (`reviews/spec-check-1.md`).

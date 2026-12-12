@@ -32,6 +32,8 @@ npm run dev
   labelled placeholder sources.
 - Red-flag phrases return a Call 911 card without calling Claude.
 - A read-only sample insurance plan card ("Show my plan" button in the header).
+  Claude also gets that sample plan in its prompt, so care answers give the copay; a place is
+  marked likely covered only when a searched page lists the plan's insurer.
 - Pilot neighbourhood: Decatur. Sample insurer: "Sample Health" (made up).
 
 ## Not built yet

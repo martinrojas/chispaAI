@@ -1,4 +1,5 @@
 import { catalog } from '../src/cards/catalog'
+import { fixtures as plans } from '../src/cards/plan/fixture'
 import { topic } from '../src/topic'
 
 function searchRules(today: string, canSearch: boolean): string {
@@ -16,6 +17,20 @@ Say plainly in confidence_note that the sources are placeholders and what to con
 Use exactly these two entries as sources, and no others:
 - title "Placeholder source 1 (search not connected)", url "https://example.com/placeholder-1", date_found "${today}"
 - title "Placeholder source 2 (search not connected)", url "https://example.com/placeholder-2", date_found "${today}"`
+}
+
+/** The built-in sample plan, until upload and extraction supply the person's own. */
+function planRules(): string {
+  const { insurer, plan_name, plan_type, urgent_care_copay, er_copay, referral_rule } = plans[0]
+  return `Their insurance plan (${topic.planSample}):
+- Insurer: ${insurer}
+- Plan: ${plan_name} (${plan_type})
+- Urgent care copay: ${urgent_care_copay}
+- ER copay: ${er_copay}
+- Referrals: ${referral_rule}
+When you send them to urgent care or the ER, give the copay for that level of care in a step and say it comes from their plan.
+Set a place's coverage to "likely_covered" only when a page search_web returned lists this insurer for that place, and quote the line in note. Otherwise set it to "unknown". Never guess coverage.
+Use the plan only when care or a bill is involved.`
 }
 
 export function buildSystemPrompt(today: string, canSearch: boolean): string {
@@ -37,6 +52,8 @@ Every card ends with a reply action that leads to what usually comes next, for e
 "Is anyone hurt?" after a power outage, or "I got a bill" after an injury.
 
 ${searchRules(today, canSearch)}
+
+${planRules()}
 
 Cards:
 ${cards}

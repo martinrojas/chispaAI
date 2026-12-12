@@ -34,13 +34,16 @@ npm run dev
 - A read-only sample insurance plan card ("Show my plan" button in the header).
   Claude also gets that sample plan in its prompt, so care answers give the copay; a place is
   marked likely covered only when a searched page lists the plan's insurer.
+- Voice through ElevenLabs: tap the mic, speak, tap again; the card's one-line summary is read
+  back. Needs `ELEVEN_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
+  Checked live in Chrome with a generated clip in place of the mic.
 - Pilot neighbourhood: Decatur. Sample insurer: "Sample Health" (made up).
 
 ## Not built yet
 
 - Tavily extract, and a check that every source on a card came from a search result.
 - Plan and bill upload, care-level rules, clinic matching, bill checks.
-- Voice, the passcode guard, deployment.
+- The passcode guard.
 
 ## Documentation
 

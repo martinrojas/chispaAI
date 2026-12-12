@@ -16,6 +16,7 @@
    chat or a file in the repo:**
    - `npx wrangler secret put ANTHROPIC_API_KEY`
    - `npx wrangler secret put TAVILY_API_KEY` (without it the app runs, with placeholder sources)
+   - `npx wrangler secret put ELEVEN_API_KEY` (without it, the mic says voice is unavailable)
    - `npx wrangler secret put DEMO_PASSCODE`
 3. **Build and deploy:** `npm run build`, then `npx wrangler deploy`. The project uses
    `@cloudflare/vite-plugin`, so the build output already contains the Worker and the static
@@ -26,4 +27,4 @@
 
 Build the passcode guard first (`DEMO_PASSCODE`, [full PRD](../plans/2026-12-12-chispa-ui/prd.md) section 8.1); **it does not
 exist yet**, so setting the secret alone protects nothing. Without it, anyone with the
-link can spend the Claude and Tavily credits.
+link can spend the Claude, Tavily and ElevenLabs credits.

@@ -1,9 +1,10 @@
 import { topic } from '@/topic'
 import { Chips, Composer } from './Composer'
 import { ThemeSwitcher } from './ThemeSwitcher'
-import { VoiceDock } from './VoiceDock'
+import type { Voice } from '@/lib/useVoice'
+import { VoiceDock, VoiceStatus } from './VoiceDock'
 
-export function StartScreen({ sendText }: { sendText: (text: string) => void }) {
+export function StartScreen({ sendText, voice }: { sendText: (text: string) => void; voice: Voice }) {
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-8 px-4 pt-14 pb-8 text-center">
       <div className="absolute top-2 right-4">
@@ -13,7 +14,10 @@ export function StartScreen({ sendText }: { sendText: (text: string) => void }) 
         <h1 className="font-display text-4xl font-bold">{topic.name}</h1>
         <p className="text-xl italic">{topic.promise}</p>
       </div>
-      <VoiceDock large sendText={sendText} />
+      <div className="flex flex-col items-center gap-2">
+        <VoiceDock large voice={voice} />
+        <VoiceStatus voice={voice} />
+      </div>
       <Chips tiles sendText={sendText} />
       <Composer sendText={sendText} />
     </main>

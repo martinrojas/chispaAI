@@ -1,6 +1,6 @@
 ---
 name: oh-shit.fyi (Triage Copilot)
-version: 0.1.0
+version: 0.2.0
 status: draft
 last_reviewed: 2026-12-12
 owner: Martin
@@ -39,7 +39,8 @@ Deliberately **not** done. Agents must not add these, even if helpful.
 - NG2: replacing 911 — red-flag input stops the flow.
 - NG3: accounts or a database — nothing is kept between visits.
 - NG4: scenarios beyond outage, injury and bill — roadmap only.
-- NG5: voice in the first version — the mic is shown disabled.
+- NG5: hands-free voice — no always-listening or two-way conversation; tap to talk, typing
+  always works, and typed turns stay silent until the mic has been used.
 
 ## 5. Core terms
 

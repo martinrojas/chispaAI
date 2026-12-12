@@ -1,31 +1,58 @@
-import { Mic } from 'lucide-react'
+import { Ellipsis, Mic, MicOff, Square, Volume2 } from 'lucide-react'
+import type { Voice, VoiceState } from '@/lib/useVoice'
 import { cn } from '@/lib/utils'
 import { topic } from '@/topic'
 
-/** The voice seam: call sendText() with the transcript, play `speak` when it changes. */
-export type VoiceDockProps = {
-  sendText: (text: string) => void
-  speak?: string
-  large?: boolean
+const icons: Record<VoiceState, typeof Mic> = {
+  ready: Mic,
+  listening: Square,
+  working: Ellipsis,
+  speaking: Volume2,
+  blocked: MicOff,
 }
 
-// Disabled until voice is added.
-export function VoiceDock({ large }: VoiceDockProps) {
+const labels: Record<VoiceState, string> = {
+  ready: topic.micLabel,
+  listening: topic.micListeningLabel,
+  working: topic.micWorkingLabel,
+  speaking: topic.micSpeakingLabel,
+  blocked: topic.micBlockedLabel,
+}
+
+export type VoiceDockProps = { voice: Voice; busy?: boolean; large?: boolean }
+
+export function VoiceDock({ voice, busy, large }: VoiceDockProps) {
+  const { state } = voice
+  const Icon = icons[state]
+  // A message sent mid-turn is dropped, so no new take while a card loads.
+  const disabled = state === 'working' || (!!busy && state !== 'listening' && state !== 'speaking')
   return (
     <div className="flex shrink-0 flex-col items-center gap-2">
       <button
         type="button"
-        disabled
-        aria-label={topic.micLabel}
-        title={topic.micLabel}
+        disabled={disabled}
+        onClick={voice.toggle}
+        aria-label={labels[state]}
+        title={labels[state]}
         className={cn(
-          'flex items-center justify-center border border-outline-control bg-primary text-primary-foreground shadow-stamp disabled:opacity-60',
-          large ? 'size-32 rounded-md' : 'size-11 rounded-md',
+          'flex items-center justify-center rounded-md border border-outline-control bg-primary text-primary-foreground shadow-stamp outline-none active:translate-x-(--press-x) active:translate-y-(--press-y) active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60',
+          large ? 'size-32' : 'size-11',
+          state === 'listening' && 'motion-safe:animate-pulse',
         )}
       >
-        <Mic className={large ? 'size-14' : 'size-5'} />
+        <Icon className={large ? 'size-14' : 'size-5'} />
       </button>
-      {large && <span className="meta">{topic.micLabel}</span>}
+      {large && <span className="meta">{labels[state]}</span>}
     </div>
+  )
+}
+
+/** What the mic heard. The small dock has no room for a label, so the footer shows problems here. */
+export function VoiceStatus({ voice, footer }: { voice: Voice; footer?: boolean }) {
+  const blocked = footer && voice.state === 'blocked'
+  return (
+    <p aria-live="polite" className="text-center text-base italic empty:hidden">
+      {blocked ? topic.micBlockedLabel : voice.heard && `${topic.heardLabel}: ${voice.heard}`}
+    </p>
   )
 }

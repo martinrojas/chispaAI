@@ -1,6 +1,6 @@
 ---
 name: oh-shit.fyi (Triage Copilot) architecture
-version: 0.1.0
+version: 0.2.0
 last_reviewed: 2026-12-12
 owner: Martin
 ---
@@ -18,7 +18,9 @@ owner: Martin
 ## 1. System shape
 A React single-page app and one Cloudflare Worker (Hono) on the same origin. The browser posts
 the conversation to `POST /api/chat`; the Worker streams card events back and calls the Claude
-Messages API. It runs locally; nothing is deployed.
+Messages API. Voice adds `POST /api/transcribe` (audio in, text out) and `POST /api/speak` (text
+in, audio out), both calling ElevenLabs. It is deployed with Wrangler, on Martin's go-ahead
+(`docs/guides/deploy.md`).
 
 ## 2. Boundaries and responsibilities
 
@@ -37,11 +39,15 @@ Messages API. It runs locally; nothing is deployed.
   `worker/agent.ts#runAgent` allows one correction, four rounds and 60 seconds.
 - TC4: `@cloudflare/vite-plugin` stays on 1.x; 2.x does not read `wrangler.jsonc`.
 - TC5: card payloads carry no `id` or `type`; the Worker assigns the id.
+- TC6: ElevenLabs is called only from `worker/speech.ts`; see ADR-0002 (proposed).
+- TC7: the mic needs `localhost` or HTTPS; a phone opening the laptop's IP address gets none.
 
 ## 4. Data and flows that cross boundaries
 - F1: chat turn: status card, then one `patch` with a validated card; any failure ends in an
   `error` card that Retry can resend.
-- F2: red flag: one `emergency` card and `done`, with no model call; serves K2.
+- F2: red flag: one `emergency` card, its `speak` line and `done`, with no model call; serves K2.
+- F3: voice turn: recording to `/api/transcribe`, the text goes through F1 or F2 as if typed, and
+  the card's `speak` line goes to `/api/speak`.
 
 ## 5. Integration points
 
@@ -49,6 +55,7 @@ Messages API. It runs locally; nothing is deployed.
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
 | Tavily | Search and extract | Not built | Tools go in `worker/tools.ts#extraTools` |
+| ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Live on 2026-12-12: `scribe_v3` accepted, WebM and MP4 transcribe |
 
 ## 6. Deliberate oddities and gotchas
 - GO1: `src/cards/catalog.ts` globs card folders so a new card needs no Worker change; it only
@@ -64,7 +71,7 @@ Messages API. It runs locally; nothing is deployed.
 
 | ID | Risk | Evidence | Mitigation | Basis |
 |----|------|----------|------------|-------|
-| R1 | A public URL lets anyone spend the API credits | `worker/index.ts` has no auth; passcode guard not built | Do not share a deployed link | DOCUMENTED |
+| R1 | A public URL lets anyone spend the Claude, Tavily and ElevenLabs credits | `worker/index.ts` has no auth; passcode guard not built | Share the deployed link with the team only | DOCUMENTED |
 | R2 | Claude states facts no source supports | Two live runs gave 30 and 35 feet for a downed line | Tavily search (`worker/search.ts`) and a prompt rule to cite only returned pages; not enforced in code | DOCUMENTED |
 | R3 | An emergency phrased another way ("choking") passes the gate | `worker/safety.ts#isRedFlag` | Prompt says to send them to 911 | INFERRED |
 | R4 | A very long chat is refused until Start over | `src/lib/protocol.ts#chatRequest` caps history at 80 items | None | INFERRED |

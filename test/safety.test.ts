@@ -39,6 +39,8 @@ describe('safety gate', () => {
   it('answers with the emergency card and never calls the agent', async () => {
     const out = await ask({ messages: [{ role: 'user', text: 'he is not breathing' }] })
     expect(out).toContain('"type":"emergency"')
+    expect(out).toContain('event: speak')
+    expect(out).toContain('Call 911 now')
     expect(out).toContain('event: done')
     expect(runAgent).not.toHaveBeenCalled()
   })

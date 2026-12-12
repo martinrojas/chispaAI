@@ -35,6 +35,8 @@ export const topic = {
     referral_rule: 'Referrals',
   },
   thinking: 'Thinking it through',
+  themeSwitchLabel: 'Change look',
+  themeNames: { bamboo: 'Bamboo Breeze', latte: 'Latte' },
   errorMessage: 'Something went wrong on our side. Your question is still here.',
   /** Who the agent is and what it helps with; worker/prompt.ts builds on this. */
   agentRole:

@@ -23,7 +23,7 @@ export function CardShell({
   stacked?: boolean
 }) {
   return (
-    <article className="flex flex-col gap-3 rounded-md border border-ink bg-card p-4 text-left break-words text-card-foreground shadow-card">
+    <article className="flex flex-col gap-3 rounded-md border border-outline bg-card p-4 text-left break-words text-card-foreground shadow-card">
       {children}
       {actions && actions.length > 0 && (
         <div className={cn('flex gap-2', stacked ? 'flex-col' : 'flex-wrap')}>

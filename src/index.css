@@ -7,8 +7,45 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/700.css';
 
-/* NextSteps Latte. No dark theme. */
-:root {
+/* Two light themes, switched by data-theme on <html> (see ADR-0001). No dark theme.
+   Bamboo Breeze is the default; Latte is the original NextSteps look. */
+:root,
+[data-theme='bamboo'] {
+  --background: #fbfcf5;
+  --foreground: #1c2a29;
+  --card: #ffffff;
+  --card-foreground: #1c2a29;
+  --popover: #ffffff;
+  --popover-foreground: #1c2a29;
+  --primary: #4a7673;
+  --primary-foreground: #fbfcf5;
+  --secondary: #e6e5d9;
+  --secondary-foreground: #1c2a29;
+  --muted: #f0f0e7;
+  --muted-foreground: #5f6e6d;
+  --accent: #cdd6d2;
+  --accent-foreground: #1c2a29;
+  --accent-text: #916955;
+  --ring: #4a7673;
+  --link: #2e5f5c;
+  --destructive: #c03344;
+  --destructive-foreground: #ffffff;
+  --border: #e3e3dc;
+  --input: #849594;
+  --border-strong: #849594;
+  --ink: #1c2a29;
+  /* Card outlines and control outlines: a hairline here, ink in Latte. */
+  --outline: #e3e3dc;
+  --outline-control: rgba(28, 42, 41, 0.14);
+  --radius: 6px;
+  --card-shadow: 0 8px 4px 0 rgba(28, 42, 41, 0.05), 0 1px 2px -1px rgba(28, 42, 41, 0.05);
+  --stamp-shadow: 0 1px 2px 0 rgba(28, 42, 41, 0.12);
+  --press-x: 0px;
+  --press-y: 1px;
+  color-scheme: light;
+}
+
+[data-theme='latte'] {
   --background: #ebe4d8;
   --foreground: #3d2b1f;
   --card: #f6f1e8;
@@ -32,8 +69,13 @@
   --input: #8b7d6b;
   --border-strong: #8b7d6b;
   --ink: #3d2b1f;
+  --outline: #3d2b1f;
+  --outline-control: #3d2b1f;
   --radius: 4px;
-  color-scheme: light;
+  --card-shadow: 2px 2px 0 0 rgba(61, 43, 31, 0.3);
+  --stamp-shadow: 2px 2px 0 0 #3d2b1f;
+  --press-x: 2px;
+  --press-y: 2px;
 }
 
 @theme inline {
@@ -60,6 +102,8 @@
   --color-input: var(--input);
   --color-border-strong: var(--border-strong);
   --color-ink: var(--ink);
+  --color-outline: var(--outline);
+  --color-outline-control: var(--outline-control);
 
   --radius-xs: var(--radius);
   --radius-sm: var(--radius);
@@ -71,8 +115,8 @@
   --font-sans: 'Lora', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --shadow-card: 2px 2px 0 0 rgba(61, 43, 31, 0.3);
-  --shadow-stamp: 2px 2px 0 0 #3d2b1f;
+  --shadow-card: var(--card-shadow);
+  --shadow-stamp: var(--stamp-shadow);
 }
 
 @layer base {

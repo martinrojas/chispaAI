@@ -1,20 +1,24 @@
 ---
 version: alpha
 name: oh-shit.fyi (Triage Copilot)
-description: NextSteps Latte - warm paper ground, ink-outlined cards, one brick accent
+description: Bamboo Breeze (default) - sage on pale cream, hairline cards, serif type; Latte kept as a second look
+themes: [bamboo, latte]
 colors:
-  primary: "#d4a574"
-  secondary: "#c4b8a8"
-  tertiary: "#9a3a24"
-  neutral: "#ebe4d8"
-  ink: "#3d2b1f"
-  surface: "#f6f1e8"
-  muted: "#e3d8c5"
-  muted-ink: "#6b5d4d"
-  link: "#8c4483"
-  destructive: "#9f4040"
+  primary: "#4a7673"
+  primary-foreground: "#fbfcf5"
+  secondary: "#e6e5d9"
+  accent: "#cdd6d2"
+  accent-text: "#916955"
+  neutral: "#fbfcf5"
+  ink: "#1c2a29"
+  surface: "#ffffff"
+  muted: "#f0f0e7"
+  muted-ink: "#5f6e6d"
+  link: "#2e5f5c"
+  destructive: "#c03344"
   on-destructive: "#ffffff"
-  input-outline: "#8b7d6b"
+  border: "#e3e3dc"
+  input-outline: "#849594"
 typography:
   headline-lg:
     fontFamily: Playfair Display
@@ -46,26 +50,26 @@ typography:
     fontWeight: 400
     letterSpacing: 0.05em
 rounded:
-  sm: 4px
+  md: 6px
 spacing:
   sm: 8px
   md: 16px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.primary-foreground}"
     typography: "{typography.button}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     height: 44px
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     padding: "{spacing.md}"
   card-emergency:
     backgroundColor: "{colors.destructive}"
     textColor: "{colors.on-destructive}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     padding: "{spacing.md}"
 ---
 
@@ -80,9 +84,15 @@ For someone stressed, on a phone: calm, flat and legible, one thing on screen at
 
 ## Colors
 
-Implemented as CSS variables in `src/index.css`. Light only. `primary` is for main buttons and
-never carries white text; `tertiary` is the one warm accent (focus ring, step numbers, the
-"Do this now" label); `destructive` is for errors and the emergency card.
+Implemented as CSS variables in `src/index.css`, one block per theme under `[data-theme]`
+(ADR-0001). Both themes are light. The values above are Bamboo Breeze, the default; Latte keeps
+the original NextSteps values in the same file. Components use only the variable names, never a
+hex, so both themes work from one set of classes.
+
+Bamboo Breeze: `primary` (sage) is for main buttons, with cream text; `accent` (sage mist) fills
+step numbers and selected choices and is never a text colour; `accent-text` (clay) is the one
+warm note, on the "Do this now" label only; `destructive` is for errors and the emergency card.
+Four source values were darkened for WCAG AA: primary, muted-ink, destructive, accent-text.
 
 ## Typography
 
@@ -96,11 +106,23 @@ top, older cards collapsed below, input pinned at the bottom.
 
 ## Elevation & Depth
 
-A 1px ink outline and a hard 2px offset shadow. No blur, glow or gradient.
+Per theme, through `--outline`, `--outline-control`, `--card-shadow`, `--stamp-shadow` and the
+press offset `--press-x` / `--press-y`:
+
+- Bamboo Breeze: a 1px hairline (`border`) and a low soft shadow; buttons drop 1px on press.
+- Latte: a 1px ink outline and a hard 2px offset shadow; buttons move 2px like a stamp.
+
+No glow or gradient in either.
 
 ## Shapes
 
-4px corners everywhere.
+`--radius` on every corner: 6px in Bamboo Breeze, 4px in Latte.
+
+## Themes
+
+A palette button in the header (and on the Start screen and `/gallery`) cycles the looks. The
+choice lives in memory only, never in storage (NG3); `?theme=latte` or `?theme=bamboo` picks the
+starting look. Code: `src/lib/theme.ts`, `src/app/ThemeSwitcher.tsx`.
 
 ## Components
 
@@ -112,3 +134,4 @@ row), one component per card in `src/cards/<type>/Card.tsx`, `src/app/Sources.ts
 - Do keep touch targets at least 40px and show a visible focus ring.
 - Do keep motion short (about 300ms) and respect reduced motion.
 - Don't add a dark theme, gradients or looping decoration; only the waiting shimmer loops.
+- Don't hard-code a colour, outline or shadow in a component; use the theme variables.

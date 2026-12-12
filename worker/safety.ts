@@ -1,3 +1,5 @@
+import { topic } from '../src/topic'
+
 // Fixed red-flag phrases, checked before anything else. Erring towards a match is
 // intended: a false alarm costs a tap, a miss could cost a life.
 const RED_FLAGS: RegExp[] = [
@@ -15,3 +17,6 @@ export function isRedFlag(text: string): boolean {
   const normal = text.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ')
   return RED_FLAGS.some((flag) => flag.test(normal))
 }
+
+/** The one line spoken on a red flag. `/api/speak` never limits it (ADR-0005). */
+export const emergencyLine = `${topic.emergencyTitle}. ${topic.emergencyMessage}`

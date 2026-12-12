@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/lora/400.css';
+@import '@fontsource/lora/400-italic.css';
+@import '@fontsource/lora/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+/* NextSteps Latte. No dark theme. */
+:root {
+  --background: #ebe4d8;
+  --foreground: #3d2b1f;
+  --card: #f6f1e8;
+  --card-foreground: #3d2b1f;
+  --popover: #f6f1e8;
+  --popover-foreground: #3d2b1f;
+  --primary: #d4a574;
+  --primary-foreground: #3d2b1f;
+  --secondary: #c4b8a8;
+  --secondary-foreground: #3d2b1f;
+  --muted: #e3d8c5;
+  --muted-foreground: #6b5d4d;
+  --accent: #9a3a24;
+  --accent-foreground: #ffffff;
+  --accent-text: #9a3a24;
+  --ring: #9a3a24;
+  --link: #8c4483;
+  --destructive: #9f4040;
+  --destructive-foreground: #ffffff;
+  --border: #c4b8a8;
+  --input: #8b7d6b;
+  --border-strong: #8b7d6b;
+  --ink: #3d2b1f;
+  --radius: 4px;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow-card: 2px 2px 0 0 rgba(61, 43, 31, 0.3);
+  --shadow-stamp: 2px 2px 0 0 #3d2b1f;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+}
+
+/* Counters, source tags, status words. */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Live state only: the status card while the agent works. */
+@utility shimmer {
+  animation: shimmer 1.4s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}

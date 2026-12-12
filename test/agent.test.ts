@@ -44,6 +44,7 @@ describe('runAgent', () => {
     expect(request.output_config).toEqual({ effort: 'low' })
     expect(request.tools.map((tool: { name: string }) => tool.name)).toContain('show_action')
     expect(request.tools.map((tool: { name: string }) => tool.name)).not.toContain('show_emergency')
+    expect(request.tools.map((tool: { name: string }) => tool.name)).toEqual(['show_action', 'show_choice'])
   })
 
   it('returns a validation error to Claude once, then accepts the fix', async () => {

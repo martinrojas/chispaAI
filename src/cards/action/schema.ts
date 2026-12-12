@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { common, source } from '../common'
+import { action, common, source } from '../common'
 
 export const schema = z.object({
   title: z.string().describe('Short name of the situation'),
@@ -25,6 +25,7 @@ export const schema = z.object({
     .optional()
     .describe('A letter or call script'),
   ...common,
+  actions: z.array(action).min(1).max(4).describe('At least one reply action to what usually comes next'),
   sources: z.array(source).min(2),
 })
 

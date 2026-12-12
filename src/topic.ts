@@ -11,7 +11,7 @@ export const topic = {
   resetLabel: 'Start over',
   sourcesLabel: 'Sources',
   closeLabel: 'Close',
-  noSources: 'No sources to show yet.',
+  foundLabel: 'found',
   retryLabel: 'Retry',
   thinking: 'Thinking it through',
   errorMessage: 'Something went wrong on our side. Your question is still here.',

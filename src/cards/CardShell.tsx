@@ -1,6 +1,6 @@
 import { MapPin, Phone, ExternalLink } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { SourcesDrawer } from '@/app/SourcesDrawer'
+import { Sources } from '@/app/Sources'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Action, Source } from './common'
@@ -37,7 +37,7 @@ export function CardShell({
           })}
         </div>
       )}
-      {sources && sources.length > 0 && <SourcesDrawer />}
+      {sources && sources.length > 0 && <Sources sources={sources} />}
     </article>
   )
 }

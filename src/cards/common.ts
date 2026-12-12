@@ -1,6 +1,10 @@
 import { z } from 'zod'
 
-export const source = z.object({ title: z.string(), url: z.string() })
+export const source = z.object({
+  title: z.string(),
+  url: z.string(),
+  date_found: z.iso.date().describe('Day the page was read, YYYY-MM-DD'),
+})
 
 export const action = z.object({
   id: z.string().describe('Short unique id within this card, e.g. "done"'),

@@ -12,7 +12,7 @@ const cached = new URLSearchParams(window.location.search).get('cached') === '1'
 export function useChat() {
   const [cards, setCards] = useState<ShownCard[]>([])
   const [busy, setBusy] = useState(false)
-  const [speak, setSpeak] = useState<string>()
+  const [speak, setSpeak] = useState<{ id: string; text: string }>()
   const history = useRef<HistoryItem[]>([])
   const lastRequest = useRef<ChatRequest>(undefined)
   const turn = useRef<AbortController>(undefined)
@@ -59,7 +59,7 @@ export function useChat() {
         } else if (event === 'status' && cardId) {
           update({ id: cardId, type: 'status', payload: data })
         } else if (event === 'speak') {
-          setSpeak((data as ChatEvents['speak']).text)
+          setSpeak({ id: cardId!, text: (data as ChatEvents['speak']).text })
         } else if (event === 'done') {
           finished = true
         }

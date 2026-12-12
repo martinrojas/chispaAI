@@ -5,6 +5,9 @@ import { openAction } from './links'
 import type { ChatEvents, ChatRequest, HistoryItem, ShownCard } from './protocol'
 import { readEvents } from './sse'
 
+// ?cached=1 is the demo fallback: the Worker answers from fixtures and skips Claude.
+const cached = new URLSearchParams(window.location.search).get('cached') === '1' || undefined
+
 /** The browser keeps the conversation; the Worker is stateless. */
 export function useChat() {
   const [cards, setCards] = useState<ShownCard[]>([])
@@ -41,7 +44,7 @@ export function useChat() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(request),
+        body: JSON.stringify({ ...request, cached }),
         signal: controller.signal,
       })
       if (!response.ok || !response.body) throw new Error(`Chat failed: ${response.status}`)

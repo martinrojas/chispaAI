@@ -3,6 +3,7 @@ import { streamSSE } from 'hono/streaming'
 import { chatRequest, type Emit, type HistoryItem } from '../src/lib/protocol'
 import { topic } from '../src/topic'
 import { runAgent } from './agent'
+import { cachedTurn } from './cached'
 import type { Env } from './env'
 import { isRedFlag } from './safety'
 
@@ -12,7 +13,7 @@ app.post('/api/chat', async (c) => {
   const body = chatRequest.safeParse(await c.req.json().catch(() => null))
   if (!body.success) return c.json({ error: 'Bad request' }, 400)
 
-  const { messages, action } = body.data
+  const { messages, action, cached } = body.data
   const history: HistoryItem[] = action ? [...messages, { role: 'user', action }] : messages
 
   return streamSSE(c, async (stream) => {
@@ -24,6 +25,7 @@ app.post('/api/chat', async (c) => {
       await emit('card', { id: crypto.randomUUID(), type: 'emergency', payload })
       return await emit('done', {})
     }
+    if (cached) return await cachedTurn(history, emit)
     await runAgent({ env: c.env, history, emit, signal: c.req.raw.signal })
   })
 })

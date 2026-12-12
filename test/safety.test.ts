@@ -48,6 +48,14 @@ describe('safety gate', () => {
     expect(runAgent).not.toHaveBeenCalled()
   })
 
+  it('still gates in cached mode, and cached turns skip the agent', async () => {
+    const flagged = await ask({ messages: [{ role: 'user', text: 'chest pain' }], cached: true })
+    expect(flagged).toContain('"type":"emergency"')
+    const cached = await ask({ messages: [{ role: 'user', text: 'Power is out' }], cached: true })
+    expect(cached).toContain('Power out after the storm')
+    expect(runAgent).not.toHaveBeenCalled()
+  })
+
   it('passes ordinary questions to the agent', async () => {
     await ask({ messages: [{ role: 'user', text: 'Someone got hurt' }] })
     expect(runAgent).toHaveBeenCalledOnce()

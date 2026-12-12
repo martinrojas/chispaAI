@@ -16,6 +16,7 @@ export const historyItem = z.union([
 export const chatRequest = z.object({
   messages: z.array(historyItem).max(80),
   action: turnAction.optional(),
+  cached: z.boolean().optional(),
 })
 
 export type TurnAction = z.infer<typeof turnAction>

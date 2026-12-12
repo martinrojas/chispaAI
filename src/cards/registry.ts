@@ -1,0 +1,15 @@
+// The browser's card list. A new card is its folder plus one import and one line here.
+import { catalog } from './catalog'
+import choice from './choice/Card'
+import error from './error/Card'
+import resource from './resource/Card'
+import status from './status/Card'
+import step from './step/Card'
+import summary from './summary/Card'
+import type { CardEntry } from './types'
+
+const components = { step, resource, choice, summary, status, error }
+
+export const registry: Record<string, CardEntry> = Object.fromEntries(
+  Object.entries(components).map(([type, Card]) => [type, { ...catalog[type], Card }]),
+)

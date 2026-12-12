@@ -1,0 +1,43 @@
+import { MapPin, Phone, ExternalLink } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { SourcesDrawer } from '@/app/SourcesDrawer'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import type { Action, Source } from './common'
+
+const icons = { reply: null, call: Phone, directions: MapPin, link: ExternalLink }
+
+export function CardShell({
+  children,
+  actions,
+  sources,
+  onAction,
+  stacked,
+}: {
+  children: ReactNode
+  actions?: Action[]
+  sources?: Source[]
+  onAction?: (action: Action) => void
+  /** One button per row. */
+  stacked?: boolean
+}) {
+  return (
+    <article className="flex flex-col gap-3 rounded-md border border-ink bg-card p-4 text-left break-words text-card-foreground shadow-card">
+      {children}
+      {actions && actions.length > 0 && (
+        <div className={cn('flex gap-2', stacked ? 'flex-col' : 'flex-wrap')}>
+          {actions.map((action, i) => {
+            const Icon = icons[action.kind]
+            return (
+              <Button key={action.id} variant={i === 0 ? 'default' : 'secondary'} onClick={() => onAction?.(action)}>
+                {Icon && <Icon />}
+                {action.label}
+              </Button>
+            )
+          })}
+        </div>
+      )}
+      {sources && sources.length > 0 && <SourcesDrawer />}
+    </article>
+  )
+}

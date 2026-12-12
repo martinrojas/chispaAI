@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type * as React from 'react'
 import { cn } from '@/lib/utils'
 
-// Stamp buttons: on press they move 2px and the hard shadow collapses.
+// Stamp buttons: press offset and shadow come from the active theme.
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 rounded-md border border-outline-control font-display text-[18px] font-bold shadow-stamp outline-none transition-[translate,box-shadow] duration-75 active:translate-x-(--press-x) active:translate-y-(--press-y) active:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-5 [&_svg]:shrink-0',
   {

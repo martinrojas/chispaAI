@@ -10,11 +10,15 @@ function isTheme(value: unknown): value is Theme {
   return themes.includes(value as Theme)
 }
 
+export function parseTheme(search: string): Theme {
+  const asked = new URLSearchParams(search).get('theme')
+  return isTheme(asked) ? asked : 'bamboo'
+}
+
 // Kept in memory only: nothing is stored between visits (NG3). `?theme=latte` picks the start.
 function initialTheme(): Theme {
   if (typeof window === 'undefined') return 'bamboo'
-  const asked = new URLSearchParams(window.location.search).get('theme')
-  return isTheme(asked) ? asked : 'bamboo'
+  return parseTheme(window.location.search)
 }
 
 let current: Theme = initialTheme()

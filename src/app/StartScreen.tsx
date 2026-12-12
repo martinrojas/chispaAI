@@ -5,7 +5,7 @@ import { VoiceDock } from './VoiceDock'
 
 export function StartScreen({ sendText }: { sendText: (text: string) => void }) {
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-8 px-4 py-8 text-center">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-8 px-4 pt-14 pb-8 text-center">
       <div className="absolute top-2 right-4">
         <ThemeSwitcher />
       </div>

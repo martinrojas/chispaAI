@@ -90,8 +90,8 @@ the original NextSteps values in the same file. Components use only the variable
 hex, so both themes work from one set of classes.
 
 Bamboo Breeze: `primary` (sage) is for main buttons, with cream text; `accent` (sage mist) fills
-step numbers and selected choices and is never a text colour; `accent-text` (clay) is the one
-warm note, on the "Do this now" label only; `destructive` is for errors and the emergency card.
+step numbers and is never a text colour; `accent-text` (clay) is the one warm note, on the
+"Do this now" and step labels; `destructive` is for errors and the emergency card.
 Four source values were darkened for WCAG AA: primary, muted-ink, destructive, accent-text.
 
 ## Typography

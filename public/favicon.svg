@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- oh-shit.fyi mark: a Georgia peach speech bubble; the dot ("oh no") becomes the next-step arrow -->
+  <clipPath id="peach"><path d="M32 17C26 10 8 12 7 32c-1 16 12 26 25 26s26-10 25-26c-1-20-19-22-25-15z"/></clipPath>
+  <path d="M32 17C26 10 8 12 7 32c-1 16 12 26 25 26s26-10 25-26c-1-20-19-22-25-15z" fill="#e0a27f"/>
+  <path d="M15 48 8 62l18-7z" fill="#e0a27f"/>
+  <path d="M32 17C40 26 42 44 34 60H64V0H32z" fill="#d48d68" clip-path="url(#peach)"/>
+  <path d="M32 18c-3 3-4.5 6-4.5 9" stroke="#c4805d" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M32 17c2-9 10-13 18-12-2 8-10 12-18 12z" fill="#4a7673"/>
+  <circle cx="18.5" cy="38" r="5" fill="#4a7673"/>
+  <path d="M28 38h14M35 31l7 7-7 7" stroke="#fbfcf5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

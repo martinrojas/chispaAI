@@ -124,6 +124,18 @@ A palette button in the header (and on the Start screen and `/gallery`) cycles t
 choice lives in memory only, never in storage (NG3); `?theme=latte` or `?theme=bamboo` picks the
 starting look. Code: `src/lib/theme.ts`, `src/app/ThemeSwitcher.tsx`.
 
+## Brand mark
+
+A Georgia peach shaped as a speech bubble: the sage dot (the "oh no") turns into a cream
+next-step arrow. Source: `public/favicon.svg`; `favicon.ico` (16/32) and
+`apple-touch-icon.png` (180, on `neutral`) are rendered from it. Peach `#e0a27f`, blush
+`#d48d68` and crease `#c4805d` are mark-only colours, never text or UI; leaf and dot use
+`primary`. Same shape in every theme.
+
+Share image: `public/og-image.png`, 1200x630 on `neutral`: the mark, then a clay mono line,
+the name in Playfair Display and the tagline in Lora italic, with the 911 line in the footer.
+`node scripts/render-brand-assets.mjs` regenerates it and the icon files (needs Playwright).
+
 ## Components
 
 `src/components/ui` (stamp button, input), `src/cards/CardShell.tsx` (card surface and action

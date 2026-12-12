@@ -1,15 +1,19 @@
 import { CallButton } from '@/app/CallButton'
 import { ThemeSwitcher } from '@/app/ThemeSwitcher'
+import { BrandMark } from '@/components/BrandMark'
 import { topic } from '@/topic'
 import { pages, type Section } from './content'
 
 const link = 'underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-function Shell({ title, lead, children }: { title: string; lead: string; children: React.ReactNode }) {
+type ShellProps = { title: string; lead: string; eyebrow: string; hero?: boolean; children: React.ReactNode }
+
+function Shell({ title, lead, eyebrow, hero, children }: ShellProps) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col">
       <header className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-background px-4 py-2">
-        <a href="/" className="font-display text-2xl font-bold">
+        <a href="/" className="flex items-center gap-2 font-display text-2xl font-bold">
+          <BrandMark className="size-8" />
           {topic.name}
         </a>
         <div className="flex gap-2">
@@ -19,6 +23,8 @@ function Shell({ title, lead, children }: { title: string; lead: string; childre
       </header>
       <main className="flex flex-1 flex-col gap-6 px-4 py-4">
         <div className="flex flex-col gap-2">
+          {hero && <BrandMark className="mb-2 size-24" />}
+          <p className="meta text-accent-text">{eyebrow}</p>
           <h1 className="font-display text-4xl leading-tight font-bold">{title}</h1>
           <p className="text-xl italic">{lead}</p>
         </div>
@@ -96,7 +102,7 @@ function Video() {
 
 export function VideoPage() {
   return (
-    <Shell title={pages.video.title} lead={pages.video.lead}>
+    <Shell title={pages.video.title} lead={pages.video.lead} eyebrow={pages.video.eyebrow}>
       <Video />
       <Sections sections={pages.video.sections} />
     </Shell>
@@ -105,7 +111,7 @@ export function VideoPage() {
 
 export function AboutPage() {
   return (
-    <Shell title={pages.about.title} lead={pages.about.lead}>
+    <Shell title={pages.about.title} lead={pages.about.lead} eyebrow={pages.about.eyebrow} hero>
       <Sections sections={pages.about.sections} />
       <section className="flex flex-col gap-3">
         <h2 className="font-display text-2xl font-bold">{pages.nav.video}</h2>

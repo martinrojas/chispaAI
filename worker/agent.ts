@@ -5,12 +5,14 @@ import type { Emit, HistoryItem } from '../src/lib/protocol'
 import { topic } from '../src/topic'
 import type { Env } from './env'
 import { buildSystemPrompt } from './prompt'
-import { cardTools, extraTools } from './tools'
+import { searchTool } from './search'
+import { cardTools } from './tools'
 
 type MessageParam = Anthropic.Beta.Messages.BetaMessageParam
 type ToolUse = Anthropic.Beta.Messages.BetaToolUseBlock
 
-const MAX_ROUNDS = 4
+// Two searches, the card, and one retry of an invalid card.
+const MAX_ROUNDS = 5
 const TURN_TIMEOUT_MS = 60_000
 
 /** The browser's compact history as plain-text turns. */
@@ -60,7 +62,9 @@ export async function runAgent({
 
   try {
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 })
-    const system = buildSystemPrompt(new Date().toISOString().slice(0, 10))
+    // Without the key the tool is not offered and the prompt asks for labelled placeholder sources.
+    const extraTools = env.TAVILY_API_KEY ? [searchTool] : []
+    const system = buildSystemPrompt(new Date().toISOString().slice(0, 10), extraTools.length > 0)
     const tools = [...cardTools, ...extraTools.map((tool) => tool.definition)]
     const deadline = AbortSignal.any([signal, AbortSignal.timeout(TURN_TIMEOUT_MS)])
     let failures = 0

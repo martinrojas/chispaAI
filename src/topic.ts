@@ -35,6 +35,7 @@ export const topic = {
     referral_rule: 'Referrals',
   },
   thinking: 'Thinking it through',
+  searching: 'Checking sources',
   themeSwitchLabel: 'Change look',
   themeNames: { bamboo: 'Bamboo Breeze', latte: 'Latte' },
   errorMessage: 'Something went wrong on our side. Your question is still here.',

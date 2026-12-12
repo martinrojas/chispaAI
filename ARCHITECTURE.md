@@ -65,7 +65,7 @@ Messages API. It runs locally; nothing is deployed.
 | ID | Risk | Evidence | Mitigation | Basis |
 |----|------|----------|------------|-------|
 | R1 | A public URL lets anyone spend the API credits | `worker/index.ts` has no auth; passcode guard not built | Do not share a deployed link | DOCUMENTED |
-| R2 | Claude states facts no source supports | Two live runs gave 30 and 35 feet for a downed line | Placeholder sources are labelled; search not built | DOCUMENTED |
+| R2 | Claude states facts no source supports | Two live runs gave 30 and 35 feet for a downed line | Tavily search (`worker/search.ts`) and a prompt rule to cite only returned pages; not enforced in code | DOCUMENTED |
 | R3 | An emergency phrased another way ("choking") passes the gate | `worker/safety.ts#isRedFlag` | Prompt says to send them to 911 | INFERRED |
 | R4 | A very long chat is refused until Start over | `src/lib/protocol.ts#chatRequest` caps history at 80 items | None | INFERRED |
 

@@ -19,7 +19,8 @@ owner: Martin
 A React single-page app and one Cloudflare Worker (Hono) on the same origin. The browser posts
 the conversation to `POST /api/chat`; the Worker streams card events back and calls the Claude
 Messages API. Voice adds `POST /api/transcribe` (audio in, text out) and `POST /api/speak` (text
-in, audio out), both calling ElevenLabs. Location is found in the browser, which calls the
+in, audio out), both calling ElevenLabs. `GET /api/nearby` returns at most one official
+item from the past day for the set area, or 204. Location is found in the browser, which calls the
 public OpenStreetMap Nominatim server directly; only the area goes to the Worker. It is deployed with Wrangler, on Martin's go-ahead
 (`docs/guides/deploy.md`).
 
@@ -57,7 +58,7 @@ public OpenStreetMap Nominatim server directly; only the area goes to the Worker
 | System | Used for | On failure | Quirks and limits (pagination, rate limits, delays, auth) |
 |--------|----------|------------|------------------------------------------------------------|
 | Claude API | Filling cards | `error` card with Retry | A live turn took about 4–7 s. Uses the server-side fallback beta |
-| Tavily | Search and extract | Not built | Tools go in `worker/tools.ts#extraTools` |
+| Tavily | Agent search (`worker/search.ts`) and Happening now (`worker/nearby.ts`: news, past day, official domains only) | Search: Claude gives general guidance. Happening now: the row is hidden | `TAVILY_API_KEY`. Happening now is cached 10 minutes per ZIP and sends no message text, street or coordinates. Its domain list is a proposal (`PRODUCT.md` Q9). Extract is not built |
 | Nominatim (public OSM server) | Address from coordinates, place name from a ZIP; called from the browser | The ZIP field; a ZIP is kept without its name | Receives the exact coordinates and the person's IP. No periodic or bulk use, about 1 request per second for the whole app: prototype only (ADR-0003) |
 | ElevenLabs | Speech to text and text to speech | The mic says voice is unavailable; the card stays and typing works | `ELEVEN_API_KEY`. `scribe_v3`, retried as `scribe_v2` on 400 or 422. Recordings up to 30 s and 2 MB, spoken lines up to 300 characters. Live on 2026-12-12: `scribe_v3` accepted, WebM and MP4 transcribe |
 

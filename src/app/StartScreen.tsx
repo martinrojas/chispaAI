@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import type { Voice } from '@/lib/useVoice'
 import { topic } from '@/topic'
 import { CallButton } from './CallButton'
+import { HappeningNow } from './HappeningNow'
 import { LocationChip } from './LocationChip'
 import { ThemeSwitcher } from './ThemeSwitcher'
 import { VoiceDock, VoiceStatus } from './VoiceDock'
@@ -80,6 +81,7 @@ export function StartScreen({ sendText, voice }: { sendText: (text: string) => v
           <h2 id="examples" className="meta">
             {topic.examplesLabel}
           </h2>
+          <HappeningNow onPick={fill} />
           <div className="grid grid-cols-2 gap-3">
             {topic.examples.map((example, i) => {
               const Icon = exampleIcons[i]

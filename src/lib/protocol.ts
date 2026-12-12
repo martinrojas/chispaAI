@@ -23,6 +23,15 @@ export const area = z.strictObject({
   street: placeName.optional(),
 })
 
+// GET /api/nearby: the same rules as `area`, without the street.
+export const nearbyQuery = area
+  .pick({ zip: true, neighbourhood: true })
+  .strict()
+  .refine((query) => query.zip || query.neighbourhood)
+
+export const nearbyItem = z.object({ title: z.string(), source: z.string(), url: z.string(), published: z.string() })
+export type NearbyItem = z.infer<typeof nearbyItem>
+
 export const chatRequest = z.object({
   messages: z.array(historyItem).max(80),
   action: turnAction.optional(),

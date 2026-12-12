@@ -39,6 +39,8 @@ npm run dev
 - Voice through ElevenLabs: tap the mic, speak, tap again; the card's one-line summary is read
   back. Needs `ELEVEN_API_KEY` in `.dev.vars`; without it the mic says voice is unavailable.
   Checked live in Chrome with a generated clip in place of the mic.
+- **Happening now**: with an area set, one item from official sites in the past day (Tavily news
+  search), or nothing. The site list is a proposal.
 - Start screen: **Call 911** in the header, one "What's your emergency?" card (mic, text box,
   location, **Get my next step**) and six examples that fill the box without sending.
 - Location, on a tap only: **Use my location** (address from OpenStreetMap Nominatim) or a typed
@@ -47,7 +49,7 @@ npm run dev
 
 ## Not built yet
 
-- Tavily extract, and a check that every source on a card came from a search result.
+- Tavily extract (also the planned check of a Happening now item), and a check that every source on a card came from a search result.
 - Plan and bill upload, care-level rules, clinic matching, bill checks.
 - The passcode guard.
 

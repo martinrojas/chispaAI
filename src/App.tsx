@@ -1,27 +1,30 @@
-import { useState } from 'react'
-import { StartScreen } from './app/StartScreen'
+import { MotionConfig } from 'motion/react'
+import { CardStack } from './app/CardStack'
+import { Chips, Composer } from './app/Composer'
 import { DisclaimerBar } from './app/DisclaimerBar'
 import { Header } from './app/Header'
-import { Chips, Composer } from './app/Composer'
+import { StartScreen } from './app/StartScreen'
 import { VoiceDock } from './app/VoiceDock'
+import { useChat } from './lib/useChat'
 
 export function App() {
-  const [started, setStarted] = useState(false)
-  const sendText = () => setStarted(true)
+  const { cards, busy, speak, sendText, onAction, retry, reset } = useChat()
 
-  if (!started) return <StartScreen sendText={sendText} />
+  if (cards.length === 0 && !busy) return <StartScreen sendText={sendText} />
 
   return (
-    <div className="mx-auto flex h-dvh max-w-md flex-col">
-      <Header onReset={() => setStarted(false)} />
-      <DisclaimerBar />
-      <main className="min-h-0 flex-1 overflow-y-auto p-4" />
-      <footer className="flex flex-col gap-3 border-t border-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <Chips sendText={sendText} />
-        <Composer sendText={sendText}>
-          <VoiceDock sendText={sendText} />
-        </Composer>
-      </footer>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="mx-auto flex h-dvh max-w-md flex-col">
+        <Header onReset={reset} />
+        <DisclaimerBar />
+        <CardStack cards={cards} onAction={onAction} onRetry={retry} />
+        <footer className="flex flex-col gap-3 border-t border-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <Chips sendText={sendText} busy={busy} />
+          <Composer sendText={sendText} busy={busy}>
+            <VoiceDock sendText={sendText} speak={speak} />
+          </Composer>
+        </footer>
+      </div>
+    </MotionConfig>
   )
 }

@@ -1,10 +1,10 @@
 ---
 id: ADR-0001
 title: Bamboo Breeze as the default look, Latte as a switchable second
-status: proposed
+status: accepted
 date: 2026-12-12
-updated:
-deciders: Natalia Jimenez (proposed); Martin to accept
+updated: 2026-12-12
+deciders: Natalia Jimenez, Martin Rojas
 supersedes:
 superseded_by:
 relates_to: [NG3, G1]

@@ -20,10 +20,12 @@ export function useLocationState(): LocationApi {
     ...state,
     useMyLocation() {
       const current = ++request.current
+      // A refused or failed fix must not throw away a ZIP already set.
+      const onFail: LocationState = state.status === 'set' ? state : { status: 'denied' }
       setState({ status: 'asking' })
       locate().then(
         (place) => current === request.current && setState({ status: 'set', place }),
-        () => current === request.current && setState({ status: 'denied' }),
+        () => current === request.current && setState(onFail),
       )
     },
     setZip(zip) {

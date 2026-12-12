@@ -49,7 +49,7 @@ export async function findNearby(
   if (!response.ok) throw new Error(`Tavily search failed: ${response.status}`)
 
   for (const result of tavilyResponse.parse(await response.json()).results) {
-    const host = URL.parse(result.url)?.hostname.replace(/^www\./, '')
+    const host = URL.canParse(result.url) ? new URL(result.url).hostname.replace(/^www\./, '') : undefined
     const published = Date.parse(result.published_date ?? '')
     if (!host || !official(host) || !(Date.now() - published < DAY_MS)) continue
     if (!EVENT.test(`${result.title} ${result.content}`)) continue

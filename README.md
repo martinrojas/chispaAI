@@ -1,0 +1,63 @@
+# Triage Copilot (repo: ChispaAI)
+
+Tell it what happened; it gives you the next step as one action card. Built at the
+Claude Community x Tavily Build Day, Atlanta, 2026-12-12.
+
+## Run it
+
+```bash
+npm install
+```
+
+Create `.dev.vars` in the project root with one line, `ANTHROPIC_API_KEY=...`. It is
+git-ignored; never commit a key.
+
+```bash
+npm run dev
+```
+
+| URL | What you get |
+| --- | --- |
+| http://localhost:5173 | Live: Claude fills the cards |
+| http://localhost:5173/?cached=1 | Demo fallback: the outage card, then the urgent-care card, no Claude call |
+| http://localhost:5173/gallery | Every card from its fixtures |
+
+`npm test` runs the tests, `npm run typecheck` the types, `npm run build` the production build.
+
+## What works today
+
+- Chat with Claude (`claude-opus-5-5`) through one Cloudflare Worker; cards stream in.
+- Red-flag phrases return a Call 911 card without calling Claude.
+- A read-only sample insurance plan card ("Show my plan" button in the header).
+- Pilot neighbourhood: Decatur. Sample insurer: "Sample Health" (made up).
+
+## Not built yet
+
+- Tavily search and extract. **Live cards show placeholder sources and unchecked general facts.**
+- Plan and bill upload, care-level rules, clinic matching, bill checks.
+- Voice, the passcode guard, deployment.
+
+## Documentation
+
+**In this repo**
+
+| Doc | Read it for |
+| --- | --- |
+| [Technical design](docs/plans/2026-12-12-chispa-ui/prd.md) | Stack, card system, chat API, speech, risks |
+| [Shell goal](docs/plans/2026-12-12-chispa-ui/goal-shell.md) | What the first slice had to do, and the Latte theme |
+| [Addendum](docs/plans/2026-12-12-chispa-ui/goal-shell-addendum.md) | The Triage Copilot changes and **where teammates plug in** |
+| [Cards](docs/components.md) | How to add a card |
+| [Deploy](docs/plans/2026-12-12-chispa-ui/deploy.md) | Wrangler steps (on Martin's go-ahead) |
+
+**In Notion** (needs team access)
+
+| Page | Read it for |
+| --- | --- |
+| [Build Day hub](https://app.notion.com/p/43269a2b7bad807ba739eae33a61e47a) | Event, deadline, demo script, task board |
+| [Triage Copilot PRD](https://app.notion.com/p/43469a2b7bad803a97f6ec737e5c8059) | The product: users, the three scenarios, acceptance criteria |
+| [Scenarios and user flows](https://app.notion.com/p/43469a2b7bad80b6978efaa39f4c8c58) | The flows behind the scenarios |
+| [Build tasks](https://app.notion.com/p/43469a2b7bad80c08a05ca0792be66f9) | Who does what |
+| [Shell: live state and contracts](https://app.notion.com/p/43469a2b7bad811b88d6e73db577be28) | Status of this repo for the team |
+
+The Notion PRD decides **what** we build; the docs here decide **how**. Where the shell goal
+and its addendum differ, the addendum wins.

@@ -15,7 +15,7 @@
 2. **Secrets, one at a time; each command prompts for the value, so it is never typed into a
    chat or a file in the repo:**
    - `npx wrangler secret put ANTHROPIC_API_KEY`
-   - `npx wrangler secret put TAVILY_API_KEY` (once the Tavily tools exist)
+   - `npx wrangler secret put TAVILY_API_KEY` (without it the app runs, with placeholder sources)
    - `npx wrangler secret put DEMO_PASSCODE`
 3. **Build and deploy:** `npm run build`, then `npx wrangler deploy`. The project uses
    `@cloudflare/vite-plugin`, so the build output already contains the Worker and the static

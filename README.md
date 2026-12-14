@@ -54,7 +54,7 @@ npm run dev
 - A check in code that every source on a card came from a search result (the prompt asks for it).
 - A Tavily Extract check of a Happening now item.
 - Plan and bill upload, care-level rules, clinic matching, bill checks.
-- The passcode guard.
+- A daily cap per visitor; the per-visitor limit is per minute (ADR-0005).
 
 ## Documentation
 

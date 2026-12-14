@@ -7,6 +7,12 @@
   "routes": [{ "pattern": "oh-shit.fyi", "custom_domain": true }],
   // Adding a route turns workers.dev off by default; keep it as the second address.
   "workers_dev": true,
+  // Per-visitor limits on the paid routes (ADR-0005). A namespace_id is unique across the account.
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "API_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    { "name": "EMERGENCY_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }
+  ],
   "assets": {
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]

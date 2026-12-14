@@ -77,7 +77,7 @@ public OpenStreetMap Nominatim server directly; only the area goes to the Worker
 
 | ID | Risk | Evidence | Mitigation | Basis |
 |----|------|----------|------------|-------|
-| R1 | A public URL lets anyone spend the Claude, Tavily and ElevenLabs credits | `worker/index.ts` has no auth; passcode guard not built | Share the deployed link with the team only | DOCUMENTED |
+| R1 | A public URL lets anyone spend the Claude, Tavily and ElevenLabs credits | `worker/index.ts` has no auth; `worker/limit.ts#overLimit` limits each IP per minute, not per day | Per-visitor rate limit (ADR-0005) and a spending limit at each provider | DOCUMENTED |
 | R2 | Claude states facts no source supports | Two live runs gave 30 and 35 feet for a downed line | Tavily search (`worker/search.ts`) and a prompt rule to cite only returned pages; not enforced in code | DOCUMENTED |
 | R3 | An emergency phrased another way ("choking") passes the gate | `worker/safety.ts#isRedFlag` | Prompt says to send them to 911 | INFERRED |
 | R4 | A very long chat is refused until Start over | `src/lib/protocol.ts#chatRequest` caps history at 80 items | None | INFERRED |
